@@ -7,16 +7,19 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body { font-family: 'Inter', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif; }
-    .grade-S { background:#1e1b4b; color:#fde047; }
-    .grade-Ap { background:#312e81; color:#e0e7ff; }
-    .grade-A { background:#1d4ed8; color:#ffffff; }
-    .grade-Am { background:#2563eb; color:#eff6ff; }
-    .grade-Bp { background:#0f766e; color:#ffffff; }
-    .grade-B { background:#0d9488; color:#f0fdfa; }
-    .grade-Bm { background:#14b8a6; color:#042f2e; }
-    .grade-Cp { background:#d97706; color:#ffffff; }
-    .grade-C { background:#f59e0b; color:#451a03; }
-    .grade-D { background:#e2e8f0; color:#475569; }
+    .grade-S  { background:#111827; color:#facc15; box-shadow: inset 0 0 0 1px #eab308; }
+    .grade-Ap { background:#7c3aed; color:#ffffff; }
+    .grade-A  { background:#1d4ed8; color:#ffffff; }
+    .grade-Am { background:#0284c7; color:#ffffff; }
+    .grade-Bp { background:#059669; color:#ffffff; }
+    .grade-B  { background:#65a30d; color:#ffffff; }
+    .grade-Bm { background:#facc15; color:#1e293b; }
+    .grade-Cp { background:#ea580c; color:#ffffff; }
+    .grade-C  { background:#e11d48; color:#ffffff; }
+    .grade-D  { background:#cbd5e1; color:#334155; }
+    .sort-th  { cursor:pointer; user-select:none; transition: background-color 0.15s, color 0.15s; }
+    .sort-th:hover { background-color:#e2e8f0; color:#1e293b; }
+    .sort-th.active-sort { background-color:#e0e7ff; color:#3730a3; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
@@ -122,17 +125,17 @@
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
-              <tr>
+              <tr id="tableHeadRow">
                 <th class="px-3 py-3 text-center w-14">순위</th>
                 <th class="px-3 py-3">아티스트 (한/영) · 기준곡</th>
-                <th class="px-3 py-3 text-right">총점</th>
-                <th class="px-3 py-3 text-right">핵심4대</th>
-                <th class="px-2 py-3 text-center">멜론(20%)</th>
-                <th class="px-2 py-3 text-center">초동(20%)</th>
-                <th class="px-2 py-3 text-center">MV(20%)</th>
-                <th class="px-2 py-3 text-center">스포티파이(20%)</th>
-                <th class="px-2 py-3 text-center">틱톡(10%)</th>
-                <th class="px-2 py-3 text-center">트위터(10%)</th>
+                <th data-sort="total" class="sort-th px-3 py-3 text-right" title="클릭하여 총점순 정렬">총점 <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="core4" class="sort-th px-3 py-3 text-right" title="클릭하여 핵심4대 높은순 정렬">핵심4대 <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="melon" class="sort-th px-2 py-3 text-center" title="클릭하여 멜론 최고순위순 정렬">멜론(20%) <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="album" class="sort-th px-2 py-3 text-center" title="클릭하여 초동 높은순 정렬">초동(20%) <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="mv" class="sort-th px-2 py-3 text-center" title="클릭하여 MV 조회수 높은순 정렬">MV(20%) <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="spotify" class="sort-th px-2 py-3 text-center" title="클릭하여 스포티파이 증가수 높은순 정렬">스포티파이(20%) <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="tiktok" class="sort-th px-2 py-3 text-center" title="클릭하여 틱톡 증가수 높은순 정렬">틱톡(10%) <span class="sort-ind text-[10px]"></span></th>
+                <th data-sort="twitter" class="sort-th px-2 py-3 text-center" title="클릭하여 트위터 증가수 높은순 정렬">트위터(10%) <span class="sort-ind text-[10px]"></span></th>
               </tr>
             </thead>
             <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
@@ -397,16 +400,16 @@
           </tr>
         </thead>
         <tbody class="divide-y">
-          <tr><td class="p-1.5 border font-bold">S</td><td class="p-1.5 border">100</td><td class="p-1.5 border">1~10위</td><td class="p-1.5 border">200만 / 100만</td><td class="p-1.5 border">1억 / 1억</td><td class="p-1.5 border">10만</td><td class="p-1.5 border">15만</td><td class="p-1.5 border">1만</td></tr>
-          <tr><td class="p-1.5 border font-bold">A+</td><td class="p-1.5 border">90</td><td class="p-1.5 border">11~30위</td><td class="p-1.5 border">100만 / 50만</td><td class="p-1.5 border">7500만 / 7500만</td><td class="p-1.5 border">5만</td><td class="p-1.5 border">7만</td><td class="p-1.5 border">4천</td></tr>
-          <tr><td class="p-1.5 border font-bold">A</td><td class="p-1.5 border">80</td><td class="p-1.5 border">31~60위</td><td class="p-1.5 border">50만 / 25만</td><td class="p-1.5 border">5000만 / 5000만</td><td class="p-1.5 border">2.5만</td><td class="p-1.5 border">3.5만</td><td class="p-1.5 border">1.5천</td></tr>
-          <tr><td class="p-1.5 border font-bold">A-</td><td class="p-1.5 border">70</td><td class="p-1.5 border">61~100위</td><td class="p-1.5 border">35만 / 13만</td><td class="p-1.5 border">3500만 / 2500만</td><td class="p-1.5 border">1.2만</td><td class="p-1.5 border">1.5만</td><td class="p-1.5 border">7백</td></tr>
-          <tr><td class="p-1.5 border font-bold">B+</td><td class="p-1.5 border">60</td><td class="p-1.5 border">101~150위</td><td class="p-1.5 border">20만 / 7만</td><td class="p-1.5 border">2000만 / 1500만</td><td class="p-1.5 border">6천</td><td class="p-1.5 border">7천</td><td class="p-1.5 border">350</td></tr>
-          <tr><td class="p-1.5 border font-bold">B</td><td class="p-1.5 border">50</td><td class="p-1.5 border">151~250위</td><td class="p-1.5 border">10만 / 3만</td><td class="p-1.5 border">1000만 / 750만</td><td class="p-1.5 border">3천</td><td class="p-1.5 border">3천</td><td class="p-1.5 border">150</td></tr>
-          <tr><td class="p-1.5 border font-bold">B-</td><td class="p-1.5 border">40</td><td class="p-1.5 border">251~400위</td><td class="p-1.5 border">5만 / 1만</td><td class="p-1.5 border">500만 / 300만</td><td class="p-1.5 border">1.5천</td><td class="p-1.5 border">1.5천</td><td class="p-1.5 border">70</td></tr>
-          <tr><td class="p-1.5 border font-bold">C+</td><td class="p-1.5 border">30</td><td class="p-1.5 border">401~600위</td><td class="p-1.5 border">2.5만 / 5천</td><td class="p-1.5 border">250만 / 150만</td><td class="p-1.5 border">7백</td><td class="p-1.5 border">7백</td><td class="p-1.5 border">30</td></tr>
-          <tr><td class="p-1.5 border font-bold">C</td><td class="p-1.5 border">15</td><td class="p-1.5 border">601~1000위</td><td class="p-1.5 border">1만 / 2.5천</td><td class="p-1.5 border">100만 / 75만</td><td class="p-1.5 border">3백</td><td class="p-1.5 border">3백</td><td class="p-1.5 border">10</td></tr>
-          <tr><td class="p-1.5 border font-bold">D</td><td class="p-1.5 border">0</td><td class="p-1.5 border">1000위 밖</td><td class="p-1.5 border">미만</td><td class="p-1.5 border">미만</td><td class="p-1.5 border">3백 미만</td><td class="p-1.5 border">3백 미만</td><td class="p-1.5 border">10 미만</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-S">S</span></td><td class="p-1.5 border">100</td><td class="p-1.5 border">1~10위</td><td class="p-1.5 border">200만 / 100만</td><td class="p-1.5 border">1억 / 1억</td><td class="p-1.5 border">10만</td><td class="p-1.5 border">15만</td><td class="p-1.5 border">1만</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-Ap">A+</span></td><td class="p-1.5 border">90</td><td class="p-1.5 border">11~30위</td><td class="p-1.5 border">100만 / 50만</td><td class="p-1.5 border">7500만 / 7500만</td><td class="p-1.5 border">5만</td><td class="p-1.5 border">7만</td><td class="p-1.5 border">4천</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-A">A</span></td><td class="p-1.5 border">80</td><td class="p-1.5 border">31~60위</td><td class="p-1.5 border">50만 / 25만</td><td class="p-1.5 border">5000만 / 5000만</td><td class="p-1.5 border">2.5만</td><td class="p-1.5 border">3.5만</td><td class="p-1.5 border">1.5천</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-Am">A-</span></td><td class="p-1.5 border">70</td><td class="p-1.5 border">61~100위</td><td class="p-1.5 border">35만 / 13만</td><td class="p-1.5 border">3500만 / 2500만</td><td class="p-1.5 border">1.2만</td><td class="p-1.5 border">1.5만</td><td class="p-1.5 border">7백</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-Bp">B+</span></td><td class="p-1.5 border">60</td><td class="p-1.5 border">101~150위</td><td class="p-1.5 border">20만 / 7만</td><td class="p-1.5 border">2000만 / 1500만</td><td class="p-1.5 border">6천</td><td class="p-1.5 border">7천</td><td class="p-1.5 border">350</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-B">B</span></td><td class="p-1.5 border">50</td><td class="p-1.5 border">151~250위</td><td class="p-1.5 border">10만 / 3만</td><td class="p-1.5 border">1000만 / 750만</td><td class="p-1.5 border">3천</td><td class="p-1.5 border">3천</td><td class="p-1.5 border">150</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-Bm">B-</span></td><td class="p-1.5 border">40</td><td class="p-1.5 border">251~400위</td><td class="p-1.5 border">5만 / 1만</td><td class="p-1.5 border">500만 / 300만</td><td class="p-1.5 border">1.5천</td><td class="p-1.5 border">1.5천</td><td class="p-1.5 border">70</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-Cp">C+</span></td><td class="p-1.5 border">30</td><td class="p-1.5 border">401~600위</td><td class="p-1.5 border">2.5만 / 5천</td><td class="p-1.5 border">250만 / 150만</td><td class="p-1.5 border">7백</td><td class="p-1.5 border">7백</td><td class="p-1.5 border">30</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-C">C</span></td><td class="p-1.5 border">15</td><td class="p-1.5 border">601~1000위</td><td class="p-1.5 border">1만 / 2.5천</td><td class="p-1.5 border">100만 / 75만</td><td class="p-1.5 border">3백</td><td class="p-1.5 border">3백</td><td class="p-1.5 border">10</td></tr>
+          <tr><td class="p-1.5 border font-bold"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold grade-D">D</span></td><td class="p-1.5 border">0</td><td class="p-1.5 border">1000위 밖</td><td class="p-1.5 border">미만</td><td class="p-1.5 border">미만</td><td class="p-1.5 border">3백 미만</td><td class="p-1.5 border">3백 미만</td><td class="p-1.5 border">10 미만</td></tr>
         </tbody>
       </table>
     </div>
@@ -437,9 +440,11 @@
       artists: [],
       endedArtists: [],
       pendingEnded: JSON.parse(localStorage.getItem("kpop_ended_v4") || "[]"),
+      pendingEdits: JSON.parse(localStorage.getItem("kpop_edits_v6") || "[]"),
       comebacks: JSON.parse(localStorage.getItem("kpop_comebacks_v3") || "[]"),
       reverseRuns: JSON.parse(localStorage.getItem("kpop_reverse_v3") || "[]"),
       category: "보이그룹",
+      sortBy: null,
       query: "",
       endedQuery: "",
       page: 1,
@@ -451,6 +456,7 @@
       localStorage.setItem("kpop_comebacks_v3", JSON.stringify(state.comebacks));
       localStorage.setItem("kpop_reverse_v3", JSON.stringify(state.reverseRuns));
       localStorage.setItem("kpop_ended_v4", JSON.stringify(state.pendingEnded));
+      localStorage.setItem("kpop_edits_v6", JSON.stringify(state.pendingEdits));
     }
 
     function showToast(msg, type = "info") {
@@ -691,8 +697,17 @@
       const catPool = state.category === "전체" ? state.artists : state.artists.filter(a => a.category === state.category);
       const rankedPool = rankList(catPool);
 
+      // 헤더 정렬 상태 UI 표시
+      document.querySelectorAll("#tableHeadRow th[data-sort]").forEach(th => {
+        const key = th.dataset.sort;
+        const active = state.sortBy === key;
+        th.classList.toggle("active-sort", active);
+        const ind = th.querySelector(".sort-ind");
+        if (ind) ind.textContent = active ? (key === "melon" ? "▲" : "▼") : "";
+      });
+
       const q = state.query.trim().toLowerCase();
-      const filtered = q
+      let filtered = q
         ? rankedPool.filter(a =>
             (a.artist || "").toLowerCase().includes(q) ||
             (a.artist_ko || "").toLowerCase().includes(q) ||
@@ -700,7 +715,27 @@
             (a.agency || "").toLowerCase().includes(q) ||
             (a.melon_song || "").toLowerCase().includes(q)
           )
-        : rankedPool;
+        : [...rankedPool];
+
+      if (state.sortBy) {
+        const sb = state.sortBy;
+        const numHigh = (v) => (v === null || v === undefined || v === "" ? -1 : Number(v));
+        const numLow = (v) => (v === null || v === undefined || v === "" || Number(v) <= 0 ? 9999999 : Number(v));
+        filtered.sort((a, b) => {
+          let diff = 0;
+          if (sb === "total") diff = b.total_score - a.total_score;
+          else if (sb === "core4") diff = b.core4_avg - a.core4_avg;
+          else if (sb === "melon") diff = numLow(a.melon_rank) - numLow(b.melon_rank);
+          else if (sb === "album") diff = numHigh(b.album_sales) - numHigh(a.album_sales);
+          else if (sb === "mv") diff = numHigh(b.mv_views) - numHigh(a.mv_views);
+          else if (sb === "spotify") diff = numHigh(b.spotify_growth) - numHigh(a.spotify_growth);
+          else if (sb === "tiktok") diff = numHigh(b.tiktok_growth) - numHigh(a.tiktok_growth);
+          else if (sb === "twitter") diff = numHigh(b.twitter_growth) - numHigh(a.twitter_growth);
+          if (diff !== 0) return diff;
+          if (b.total_score !== a.total_score) return b.total_score - a.total_score;
+          return (a.artist_ko || a.artist).localeCompare(b.artist_ko || b.artist, "ko");
+        });
+      }
 
       document.getElementById("kpiCount").textContent = `${filtered.length.toLocaleString()}팀`;
       document.getElementById("kpiTop1").textContent = rankedPool[0] ? `${rankedPool[0].artist_ko || rankedPool[0].artist} (${rankedPool[0].total_score.toFixed(1)}점)` : "-";
@@ -991,6 +1026,12 @@
         await commitJsonFile(repo, branch, "data/reverse_runs.json", state.reverseRuns, "chore: sync reverse runs", headers);
         setUpdateStatus("3/4. 활동 종료 목록(data/ended_artists.json) 동기화 중...", "info");
         await commitJsonFile(repo, branch, "data/ended_artists.json", state.pendingEnded, "chore: sync ended artists", headers);
+        if (state.pendingEdits.length > 0) {
+          setUpdateStatus("3.5/4. 아티스트 수정 내역(data/artist_edits.json) 저장 중...", "info");
+          await commitJsonFile(repo, branch, "data/artist_edits.json", state.pendingEdits, "chore: sync artist edits from dashboard", headers);
+          state.pendingEdits = [];
+          persistTrackers();
+        }
         setUpdateStatus("4/4. GitHub Actions 즉시 업데이트 실행 중...", "info");
         const dispRes = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/weekly_update.yml/dispatches`, {
           method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ ref: branch })
@@ -1051,9 +1092,26 @@
       a.spotify_growth = parseOptInt("inSpotify");
       a.tiktok_growth = parseOptInt("inTiktok");
       a.twitter_growth = parseOptInt("inTwitter");
+      state.pendingEdits = state.pendingEdits.filter(x => !(x.orig_artist === a.artist && x.category === a.category));
+      state.pendingEdits.push({
+        orig_artist: a.artist,
+        category: a.category,
+        artist_ko: a.artist_ko,
+        artist_en: a.artist_en,
+        agency: a.agency,
+        melon_song: a.melon_song,
+        melon_rank: a.melon_rank,
+        album_sales: a.album_sales,
+        mv_views: a.mv_views,
+        spotify_growth: a.spotify_growth,
+        tiktok_growth: a.tiktok_growth,
+        twitter_growth: a.twitter_growth
+      });
+      persistTrackers();
       recomputeAll();
       toggleModal("editModal", false);
       render();
+      showToast(`'${a.artist_ko || a.artist}' 수정 완료! 영구 저장하려면 상단 '즉시 업데이트'를 눌러 주세요.`, "success");
     });
 
     document.getElementById("moveToEndedBtn").addEventListener("click", () => {
@@ -1071,6 +1129,14 @@
       showToast(`'${a.artist_ko || a.artist}'이(가) 활동 종료(해체) 아카이브로 이동되었습니다.`, "info");
     });
 
+    document.getElementById("tableHeadRow").addEventListener("click", (e) => {
+      const th = e.target.closest("th[data-sort]");
+      if (!th) return;
+      const key = th.dataset.sort;
+      state.sortBy = (state.sortBy === key) ? null : key;
+      state.page = 1;
+      render();
+    });
     document.getElementById("categoryTabs").addEventListener("click", (e) => { const b = e.target.closest(".cat-btn"); if (!b) return; state.category = b.dataset.cat; state.page = 1; render(); });
     document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value; state.page = 1; render(); });
     document.getElementById("pageSizeSelect").addEventListener("change", (e) => { state.pageSize = Number(e.target.value); state.page = 1; render(); });

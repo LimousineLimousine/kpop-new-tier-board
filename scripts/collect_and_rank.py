@@ -30,6 +30,7 @@ MASTER_PATH = ROOT / "data" / "kpop_idol_master_2026_12.xlsx"
 COMEBACKS_PATH = ROOT / "data" / "comebacks.json"
 REVERSE_PATH = ROOT / "data" / "reverse_runs.json"
 ENDED_PATH = ROOT / "data" / "ended_artists.json"
+EDITS_PATH = ROOT / "data" / "artist_edits.json"
 CONFIG_PATH = ROOT / "config" / "scoring.json"
 OUT_JSON = ROOT / "docs" / "ranking.json"
 
@@ -378,9 +379,63 @@ def days_since(date_str: str, ref_date: datetime.date) -> int:
         return 0
 
 
+def apply_artist_edits(ws, edits: list[dict]) -> list[dict]:
+    """대시보드 행 수정(소속사·한영 공식명·기준곡·초동 등)을 마스터 엑셀에 영구 반영."""
+    if not edits:
+        return []
+    row_by_key: dict[tuple[str, str], int] = {}
+    row_by_alias: dict[str, int] = {}
+    for r in range(3, ws.max_row + 1):
+        a = ws.cell(r, 3).value
+        if not a:
+            continue
+        cat = str(ws.cell(r, 1).value or "").strip()
+        row_by_key[(cat, str(a).strip())] = r
+        for k in alias_keys(str(a), str(ws.cell(r, 27).value or ""), str(ws.cell(r, 28).value or "")):
+            row_by_alias.setdefault(k, r)
+
+    for ed in edits:
+        if ed.get("applied"):
+            continue
+        orig_artist = str(ed.get("orig_artist") or ed.get("artist") or "").strip()
+        cat = str(ed.get("category") or "").strip()
+        r = row_by_key.get((cat, orig_artist))
+        if r is None:
+            r = row_by_alias.get(norm_text(orig_artist))
+        if r is None:
+            continue
+        if ed.get("artist_ko") is not None:
+            ws.cell(r, 27, str(ed["artist_ko"]).strip())
+        if ed.get("artist_en") is not None:
+            ws.cell(r, 28, str(ed["artist_en"]).strip())
+        if ed.get("agency") is not None:
+            ws.cell(r, 4, str(ed["agency"]).strip())
+        if ed.get("melon_song") is not None:
+            song = str(ed["melon_song"]).strip()
+            ws.cell(r, 6, song)
+            ws.cell(r, 7, song)
+            ws.cell(r, 8, song)
+        if ed.get("melon_rank") is not None:
+            ws.cell(r, 11, int(ed["melon_rank"]) if str(ed["melon_rank"]).strip() != "" else None)
+        if ed.get("album_sales") is not None:
+            ws.cell(r, 12, int(ed["album_sales"]) if str(ed["album_sales"]).strip() != "" else None)
+        if ed.get("mv_views") is not None:
+            ws.cell(r, 13, int(ed["mv_views"]) if str(ed["mv_views"]).strip() != "" else None)
+        if ed.get("spotify_growth") is not None:
+            ws.cell(r, 14, int(ed["spotify_growth"]) if str(ed["spotify_growth"]).strip() != "" else None)
+        if ed.get("tiktok_growth") is not None:
+            ws.cell(r, 15, int(ed["tiktok_growth"]) if str(ed["tiktok_growth"]).strip() != "" else None)
+        if ed.get("twitter_growth") is not None:
+            ws.cell(r, 16, int(ed["twitter_growth"]) if str(ed["twitter_growth"]).strip() != "" else None)
+        ed["applied"] = True
+    return []
+
+
 def apply_ended_artists(wb, ended_requests: list[dict]) -> None:
     """data/ended_artists.json 의 신규 활동 종료 아티스트를 활동종료_아카이브 시트로 이동."""
     ws = wb["현역_통합마스터"]
+    artist_edits = load_json_list(EDITS_PATH)
+    artist_edits = apply_artist_edits(ws, artist_edits)
     ws_end = wb["활동종료_아카이브"]
     ended_keys = {norm_text(e.get("artist")) for e in ended_requests if e.get("ended", True)}
     if not ended_keys:
@@ -581,6 +636,7 @@ def main():
     apply_ended_artists(wb, ended_requests)
 
     ws = wb["현역_통합마스터"]
+    artist_edits = apply_artist_edits(ws, load_json_list(EDITS_PATH))
     comebacks = load_json_list(COMEBACKS_PATH)
     reverse_runs = load_json_list(REVERSE_PATH)
 
@@ -663,6 +719,8 @@ def main():
     wb.save(MASTER_PATH)
     COMEBACKS_PATH.write_text(json.dumps(comebacks, ensure_ascii=False, indent=2), encoding="utf-8")
     REVERSE_PATH.write_text(json.dumps(reverse_runs, ensure_ascii=False, indent=2), encoding="utf-8")
+    EDITS_PATH.write_text(json.dumps(artist_edits, ensure_ascii=False, indent=2), encoding="utf-8")
+    EDITS_PATH.write_text(json.dumps(artist_edits, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 직전 docs/ranking.json에서 이전 순위 로드 (주간 순위 변동 계산용)
     prev_rank_map: dict[tuple[str, str], int] = {}
