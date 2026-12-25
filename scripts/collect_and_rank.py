@@ -192,13 +192,154 @@ def fetch_guysome_melon_top1000() -> tuple[dict[tuple[str, str], int], dict[str,
     return chart, by_song
 
 
+def extract_name_keys(raw_name: str) -> list[str]:
+    """'IVE (아이브)' 또는 '아일릿(ILLIT)' 같은 문자열에서 괄호 안팎 이름을 모두 정규화 키로 추출."""
+    keys: list[str] = []
+    if not raw_name:
+        return keys
+    s = str(raw_name).strip()
+    # 1) 괄호 제거한 바깥 이름
+    outer = norm_text(s)
+    if outer:
+        keys.append(outer)
+    # 2) 괄호 안 이름
+    for inner in re.findall(r"\(([^)]+)\)", s):
+        k = norm_text(inner)
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
 def fetch_kpop_radar_weekly(platform: str, max_pages: int) -> dict[str, int]:
+    """케이팝레이더 주간 팔로워 증가수 수집 (XHR JSON 인터셉트 + DOM 파싱 이중화)."""
     data: dict[str, int] = {}
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
         print(f"[WARN] playwright 미설치 — {platform} 수집 건너뜀")
         return data
+
+    base_url = f"https://www.kpop-radar.com/{platform}"
+
+    def ingest_json(obj: Any) -> int:
+        added = 0
+        if isinstance(obj, dict):
+            # 리스트 필드 탐색
+            for v in obj.values():
+                if isinstance(v, (list, dict)):
+                    added += ingest_json(v)
+        elif isinstance(obj, list):
+            for item in obj:
+                if isinstance(item, dict):
+                    name = (
+                        item.get("artistName")
+                        or item.get("name")
+                        or item.get("artist_name")
+                        or item.get("koreanName")
+                        or item.get("englishName")
+                    )
+                    val = None
+                    for vk in ("incCount", "increase", "growth", "diff", "weeklyCount", "count", "value"):
+                        if vk in item and item[vk] is not None:
+                            try:
+                                val = int(str(item[vk]).replace(",", "").replace("+", "").strip())
+                                break
+                            except Exception:
+                                pass
+                    if name and val is not None:
+                        for nm in [name, item.get("koreanName"), item.get("englishName")]:
+                            for k in extract_name_keys(str(nm or "")):
+                                if k not in data:
+                                    data[k] = val
+                                    added += 1
+        return added
+
+    def parse_dom_text(body_text: str) -> int:
+        added = 0
+        lines = [ln.strip() for ln in body_text.splitlines() if ln.strip()]
+        # 'ARTIST', 'GROWTH', 'TOTAL' 헤더 이후부터 파싱
+        start_idx = 0
+        for i in range(len(lines) - 2):
+            if lines[i].upper() == "ARTIST" and lines[i + 1].upper() == "GROWTH":
+                start_idx = i + 3
+                break
+        i = start_idx
+        while i + 2 < len(lines):
+            # 패턴: [순위(숫자)] -> [아티스트명] -> [증가수(숫자/콤마)] -> [누적수(숫자/콤마)]
+            if re.fullmatch(r"\d+", lines[i]):
+                artist_line = lines[i + 1]
+                growth_line = lines[i + 2]
+                if not re.fullmatch(r"[\d,]+", artist_line) and re.fullmatch(r"[+-]?[\d,]+", growth_line):
+                    val = int(growth_line.replace(",", "").replace("+", ""))
+                    for k in extract_name_keys(artist_line):
+                        if k not in data:
+                            data[k] = val
+                            added += 1
+                    i += 3
+                    continue
+            i += 1
+        return added
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                locale="ko-KR",
+            )
+            page = context.new_page()
+
+            def handle_response(resp):
+                try:
+                    ct = resp.headers.get("content-type", "")
+                    if "json" in ct.lower() and "kpop-radar" in resp.url:
+                        ingest_json(resp.json())
+                except Exception:
+                    pass
+
+            page.on("response", handle_response)
+            page.goto(base_url, wait_until="networkidle", timeout=40000)
+            page.wait_for_timeout(1500)
+
+            # WEEKLY 선택 (기본 DAILY -> WEEKLY 클릭)
+            try:
+                weekly_btn = page.locator("text=WEEKLY").first
+                if weekly_btn.count() > 0:
+                    weekly_btn.click(force=True)
+                    page.wait_for_timeout(2000)
+            except Exception as e:
+                print(f"[WARN] {platform} WEEKLY 클릭 실패: {e}")
+
+            for pg in range(1, max_pages + 1):
+                if pg > 1:
+                    clicked = False
+                    for sel in [
+                        f"a:text-is('{pg}')",
+                        f"button:text-is('{pg}')",
+                        f"li:text-is('{pg}')",
+                        f"span:text-is('{pg}')",
+                    ]:
+                        loc = page.locator(sel).last
+                        if loc.count() > 0:
+                            try:
+                                loc.click(force=True, timeout=3000)
+                                page.wait_for_timeout(1400)
+                                clicked = True
+                                break
+                            except Exception:
+                                pass
+                    if not clicked:
+                        break
+                body_txt = page.inner_text("body")
+                parse_dom_text(body_txt)
+                time.sleep(0.4)
+
+            browser.close()
+    except Exception as e:
+        print(f"[WARN] 케이팝레이더({platform}) 수집 실패 (기존 값 유지): {e}")
+
+    print(f"[INFO] 케이팝레이더({platform}) 수집 완료: {len(data)}개 아티스트 키")
+    return data
 
     base_url = f"https://www.kpop-radar.com/{platform}?type=1&date=2&gender=1"
     try:
@@ -523,7 +664,23 @@ def main():
     COMEBACKS_PATH.write_text(json.dumps(comebacks, ensure_ascii=False, indent=2), encoding="utf-8")
     REVERSE_PATH.write_text(json.dumps(reverse_runs, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # 직전 docs/ranking.json에서 이전 순위 로드 (주간 순위 변동 계산용)
+    prev_rank_map: dict[tuple[str, str], int] = {}
+    if OUT_JSON.exists():
+        try:
+            old_data = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            for oa in old_data.get("artists", []):
+                if oa.get("rank") is not None:
+                    prev_rank_map[(str(oa.get("category") or ""), str(oa.get("artist") or ""))] = int(oa["rank"])
+        except Exception:
+            pass
+
     ranked = compute_rankings(records, cfg)
+    for rec in ranked:
+        pr = prev_rank_map.get((rec["category"], rec["artist"]))
+        rec["prev_rank"] = pr
+        rec["rank_diff"] = (pr - rec["rank"]) if pr is not None else None
+
     ended_archive = read_ended_archive(wb)
     payload = {
         "updated_at": now_kst_str(),

@@ -515,6 +515,16 @@
       return n.toLocaleString("ko-KR") + unit;
     }
 
+    function rankDiffBadge(a) {
+      if (a.prev_rank === null || a.prev_rank === undefined) {
+        return `<div class="text-[10px] font-bold text-purple-600 mt-0.5">NEW</div>`;
+      }
+      const diff = a.prev_rank - a.displayRank;
+      if (diff > 0) return `<div class="text-[10px] font-bold text-rose-600 mt-0.5">▲${diff}</div>`;
+      if (diff < 0) return `<div class="text-[10px] font-bold text-sky-600 mt-0.5">▼${Math.abs(diff)}</div>`;
+      return `<div class="text-[10px] font-medium text-slate-400 mt-0.5">-</div>`;
+    }
+
     function badge(g) {
       const cls = "grade-" + g.replace("+", "p").replace("-", "m");
       return `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold ${cls}">${g}</span>`;
@@ -715,7 +725,7 @@
         const isRr = activeRrNames.has((a.artist_ko || a.artist).toLowerCase()) || activeRrNames.has(a.artist.toLowerCase());
         return `
           <tr data-idx="${origIdx}" class="hover:bg-indigo-50/50 cursor-pointer transition">
-            <td class="px-3 py-2.5 text-center font-bold ${a.displayRank <= 3 ? 'text-indigo-700' : 'text-slate-700'}">${a.displayRank}</td>
+            <td class="px-3 py-2.5 text-center font-bold ${a.displayRank <= 3 ? 'text-indigo-700' : 'text-slate-700'}"><div>${a.displayRank}</div>${rankDiffBadge(a)}</td>
             <td class="px-3 py-2.5">
               <div class="font-semibold text-slate-900 flex items-center gap-1.5 flex-wrap">
                 <span>${formatBilingualTitle(a)}</span>
