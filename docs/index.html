@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-POP 아이돌 주간 평판 랭킹 대시보드</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: 'Inter', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .grade-S { background:#1e1b4b; color:#fde047; }
+    .grade-Ap { background:#312e81; color:#e0e7ff; }
+    .grade-A { background:#1d4ed8; color:#ffffff; }
+    .grade-Am { background:#2563eb; color:#eff6ff; }
+    .grade-Bp { background:#0f766e; color:#ffffff; }
+    .grade-B { background:#0d9488; color:#f0fdfa; }
+    .grade-Bm { background:#14b8a6; color:#042f2e; }
+    .grade-Cp { background:#d97706; color:#ffffff; }
+    .grade-C { background:#f59e0b; color:#451a03; }
+    .grade-D { background:#e2e8f0; color:#475569; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-bold rounded bg-indigo-500 text-white">WEEKLY</span>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">K-POP 아이돌 주간 평판 랭킹</h1>
+        </div>
+        <p id="metaLine" class="text-xs text-slate-400 mt-1">가중치: 멜론20 · 초동20 · MV20 · 스포티파이20 · 틱톡10 · 트위터10</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openComebackBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition">
+          + 컴백 신곡 입력
+        </button>
+        <button id="openReverseBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm transition flex items-center gap-1.5">
+          <span>역주행 등록</span>
+          <span id="reverseBadge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-amber-900 text-amber-100">0</span>
+        </button>
+        <button id="openUpdateBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+          <span>즉시 업데이트</span>
+        </button>
+        <button id="openRulesBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+          등급 기준표
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+    <div id="toastBar" class="hidden rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium border shadow-sm"></div>
+
+    <!-- Top View Switcher -->
+    <section class="flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex flex-wrap rounded-xl bg-white p-1 border border-slate-200 shadow-sm gap-0.5">
+        <button id="viewMainBtn" class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg transition">전체 랭킹</button>
+        <button id="viewComebackBtn" class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg transition flex items-center gap-1.5">
+          <span>컴백 활동중 (1~3주차)</span>
+          <span id="activeCbCountPill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700">0</span>
+        </button>
+        <button id="viewReverseBtn" class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg transition flex items-center gap-1.5">
+          <span>역주행 추적중</span>
+          <span id="activeRrCountPill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800">0</span>
+        </button>
+        <button id="viewEndedBtn" class="px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg transition flex items-center gap-1.5">
+          <span>활동 종료</span>
+          <span id="endedCountPill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700">0</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="cursor-pointer px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 transition">
+          JSON 불러오기
+          <input id="jsonUpload" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="exportJsonBtn" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 transition">
+          JSON 저장
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: MAIN RANKING -->
+    <div id="mainView" class="space-y-4">
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">표시 중인 아티스트</div>
+          <div id="kpiCount" class="text-2xl font-bold text-slate-900 mt-1">-</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">현재 1위</div>
+          <div id="kpiTop1" class="text-lg font-bold text-indigo-700 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">평균 총점</div>
+          <div id="kpiAvg" class="text-2xl font-bold text-slate-900 mt-1">-</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">컴백중 / 역주행 / 종료</div>
+          <div id="kpiTracking" class="text-xl font-bold text-emerald-600 mt-1">0 / 0 / 0</div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="categoryTabs" class="flex flex-wrap gap-1.5">
+          <button data-cat="보이그룹" class="cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg transition">보이그룹</button>
+          <button data-cat="걸그룹" class="cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg transition">걸그룹</button>
+          <button data-cat="남자솔로" class="cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg transition">남자솔로</button>
+          <button data-cat="여자솔로" class="cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg transition">여자솔로</button>
+          <button data-cat="전체" class="cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg transition">전체</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchInput" type="text" placeholder="한글명·영문명·소속사·곡명 검색..." class="w-full sm:w-64 px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="pageSizeSelect" class="px-2.5 py-1.5 text-sm rounded-lg border border-slate-300 bg-white">
+            <option value="50">50개씩 보기</option>
+            <option value="100">100개씩 보기</option>
+            <option value="500">전체 보기</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-3 py-3 text-center w-14">순위</th>
+                <th class="px-3 py-3">아티스트 (한/영) · 기준곡</th>
+                <th class="px-3 py-3 text-right">총점</th>
+                <th class="px-3 py-3 text-right">핵심4대</th>
+                <th class="px-2 py-3 text-center">멜론(20%)</th>
+                <th class="px-2 py-3 text-center">초동(20%)</th>
+                <th class="px-2 py-3 text-center">MV(20%)</th>
+                <th class="px-2 py-3 text-center">스포티파이(20%)</th>
+                <th class="px-2 py-3 text-center">틱톡(10%)</th>
+                <th class="px-2 py-3 text-center">트위터(10%)</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="paginationBar" class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600"></div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: COMEBACK ACTIVITY WINDOW -->
+    <div id="comebackView" class="hidden space-y-4">
+      <div class="bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-xl p-4 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-bold text-emerald-900">컴백 활동중 전용 창 (1~3주차 집계중)</div>
+          <p class="mt-0.5 text-emerald-800">여기 등록된 팀은 <b>3주(21일) 동안 전체 순위가 동결</b>됩니다. 매일 가이섬 일간 차트에서 3주 내 최고 일간 순위를 추적하며, 3주 종료 시 메인 순위에 일괄 반영됩니다. 초동 판매량은 1주차 종료 후 각 카드에서 직접 입력해 주세요.</p>
+        </div>
+        <button id="cbViewAddBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shrink-0">+ 컴백 신곡 입력</button>
+      </div>
+      <div id="comebackCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- VIEW 3: REVERSE RUN TRACKER -->
+    <div id="reverseView" class="hidden space-y-4">
+      <div class="bg-amber-50 border border-amber-200 text-amber-950 rounded-xl p-4 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-bold text-amber-900">역주행 곡 전용 추적 (멜론 음원 순위만 자동 업데이트)</div>
+          <p class="mt-0.5 text-amber-800">역주행 종료 전까지 초동·MV는 건드리지 않고 <b>멜론 음원차트 순위만</b> 계속 업데이트합니다.</p>
+        </div>
+        <button id="rrViewAddBtn" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shrink-0">+ 역주행 등록</button>
+      </div>
+      <div id="reverseCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- VIEW 4: ENDED / DISBANDED ARCHIVE -->
+    <div id="endedView" class="hidden space-y-4">
+      <div class="bg-slate-100 border border-slate-200 text-slate-800 rounded-xl p-4 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-bold text-slate-900">활동 종료 (해체) 그룹 아카이브</div>
+          <p class="mt-0.5 text-slate-600">전체 랭킹에서 아티스트 행을 클릭해 <b>활동 종료(해체)로 이동</b>을 누르면 여기로 이관됩니다. 필요 시 <b>현역으로 복귀</b> 버튼으로 되돌릴 수 있습니다.</p>
+        </div>
+        <input id="endedSearchInput" type="text" placeholder="활동 종료 아티스트 검색..." class="w-full sm:w-56 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-2.5">카테고리</th>
+              <th class="px-4 py-2.5">아티스트명</th>
+              <th class="px-4 py-2.5">소속사</th>
+              <th class="px-4 py-2.5">마지막 기준곡</th>
+              <th class="px-4 py-2.5 text-right">관리</th>
+            </tr>
+          </thead>
+          <tbody id="endedTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Comeback Input Modal -->
+  <div id="comebackModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-30">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">컴백 신곡 입력 (기존 팀 · 신인 그룹 공통)</h2>
+          <p class="text-xs text-slate-500">초동 판매량은 1주차 종료 후 '컴백 활동중' 창이나 차트에서 따로 입력합니다.</p>
+        </div>
+        <button id="closeComebackModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <form id="comebackForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">한국어명 (또는 대표명) *</span>
+          <input id="cbArtist" list="artistSuggestions" required placeholder="예: 아이브, 신인그룹명" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+          <datalist id="artistSuggestions"></datalist>
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">영어명 <span class="font-normal text-slate-400">(매칭 정확도 향상)</span></span>
+          <input id="cbArtistEn" placeholder="예: IVE" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">카테고리 *</span>
+          <select id="cbCategory" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white">
+            <option value="보이그룹">보이그룹</option>
+            <option value="걸그룹">걸그룹</option>
+            <option value="남자솔로">남자솔로</option>
+            <option value="여자솔로">여자솔로</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">신곡 제목 *</span>
+          <input id="cbSong" required placeholder="예: REBEL HEART" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">컴백일 (3주 집계 시작일) *</span>
+          <input id="cbDate" type="date" required class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">소속사 <span class="font-normal text-slate-400">(신인 선택)</span></span>
+          <input id="cbAgency" placeholder="예: 스타쉽" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-xs font-semibold text-slate-700">유튜브 MV 링크 <span class="font-normal text-slate-400">(비워두면 공식 MV 자동 검색)</span></span>
+          <input id="cbYoutube" placeholder="비워두면 공식 MV 자동 검색" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelComebackBtn" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">컴백 활동중 창에 등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reverse Run Modal -->
+  <div id="reverseModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-30">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">역주행 곡 등록</h2>
+          <p class="text-xs text-slate-500">역주행 종료 전까지 멜론 음원 순위만 자동 업데이트합니다.</p>
+        </div>
+        <button id="closeReverseModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <form id="reverseForm" class="space-y-3 text-sm">
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">아티스트명 *</span>
+          <input id="rrArtist" list="artistSuggestions" required placeholder="예: 데이식스" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">카테고리 *</span>
+          <select id="rrCategory" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white">
+            <option value="보이그룹">보이그룹</option>
+            <option value="걸그룹">걸그룹</option>
+            <option value="남자솔로">남자솔로</option>
+            <option value="여자솔로">여자솔로</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">역주행 곡 제목 *</span>
+          <input id="rrSong" required placeholder="예: 예뻤어" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelReverseBtn" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
+          <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition">역주행 추적 시작</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Immediate Update Modal -->
+  <div id="updateModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-30">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">즉시 업데이트 (GitHub Actions 연동)</h2>
+          <p class="text-xs text-slate-500">컴백·역주행·활동종료 목록을 저장하고 최신 수집을 즉시 실행합니다.</p>
+        </div>
+        <button id="closeUpdateModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <label class="block">
+          <span class="text-xs font-semibold text-slate-700">GitHub 저장소 (아이디/저장소명)</span>
+          <input id="ghRepo" placeholder="예: myname/kpop-ranking" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="block col-span-1">
+            <span class="text-xs font-semibold text-slate-700">브랜치</span>
+            <input id="ghBranch" value="main" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+          </label>
+          <label class="block col-span-2">
+            <span class="text-xs font-semibold text-slate-700">GitHub Fine-grained PAT (브라우저에만 저장)</span>
+            <input id="ghToken" type="password" placeholder="github_pat_..." class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white" />
+          </label>
+        </div>
+        <p class="text-[11px] text-slate-500">권한은 대상 저장소의 <b>Contents(Read & Write)</b>와 <b>Actions(Read & Write)</b> 2개만 허용하시면 됩니다.</p>
+      </div>
+      <div id="updateStatusBox" class="hidden rounded-xl p-3 text-xs border"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button id="saveGhConfigBtn" class="px-3 py-2 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">설정 저장</button>
+        <button id="triggerNowBtn" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">지금 즉시 업데이트 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row Edit Modal (with Bilingual Names + Agency + Move to Ended Button) -->
+  <div id="editModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-30">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="modalArtist" class="text-lg font-bold text-slate-900"></h2>
+          <p id="modalSub" class="text-xs text-slate-500"></p>
+        </div>
+        <button id="closeEditModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">한국어 공식명</span>
+          <input id="inKo" type="text" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">영어 공식명</span>
+          <input id="inEn" type="text" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">소속사 / 원그룹</span>
+          <input id="inAgency" type="text" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">기준곡 제목</span>
+          <input id="inSong" type="text" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-emerald-700">초동 음반 판매량 (장, 수동 입력)</span>
+          <input id="inAlbum" type="number" class="mt-1 w-full px-3 py-1.5 border border-emerald-400 rounded-lg bg-emerald-50/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">멜론 순위 (1~1000)</span>
+          <input id="inMelon" type="number" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">유튜브 MV 조회수 (회)</span>
+          <input id="inMv" type="number" class="mt-1 w-full px-3 py-1.5 border border-slate-300 rounded-lg" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-indigo-700">스포티파이 주간 증가 (명)</span>
+          <input id="inSpotify" type="number" class="mt-1 w-full px-3 py-1.5 border border-indigo-300 rounded-lg bg-indigo-50/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-indigo-700">틱톡 주간 증가 (명)</span>
+          <input id="inTiktok" type="number" class="mt-1 w-full px-3 py-1.5 border border-indigo-300 rounded-lg bg-indigo-50/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-indigo-700">트위터(X) 주간 증가 (명)</span>
+          <input id="inTwitter" type="number" class="mt-1 w-full px-3 py-1.5 border border-indigo-300 rounded-lg bg-indigo-50/40" />
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <button id="moveToEndedBtn" class="px-3 py-2 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+          활동 종료(해체)로 이동
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="cancelEditBtn" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">취소</button>
+          <button id="saveEditBtn" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">적용 및 순위 재계산</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-30">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-5 shadow-xl space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">10단계 등급 기준표 및 가중치</h2>
+        <button id="closeRulesModal" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600">총점 = 멜론(20%) + 초동(20%) + MV(20%) + 스포티파이(20%) + 틱톡(10%) + 트위터(10%). 동점 시 핵심 4대(멜론·초동·MV·스포티파이) 평균 비교 후 동일하면 가나다순 공동순위.</p>
+      <table class="w-full text-xs text-center border border-slate-200">
+        <thead class="bg-slate-100 text-slate-700">
+          <tr>
+            <th class="p-2 border">등급</th><th class="p-2 border">점수</th><th class="p-2 border">멜론(3주최고)</th>
+            <th class="p-2 border">초동(남/여)</th><th class="p-2 border">MV(남/여)</th>
+            <th class="p-2 border">스포티파이</th><th class="p-2 border">틱톡</th><th class="p-2 border">트위터</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          <tr><td class="p-1.5 border font-bold">S</td><td class="p-1.5 border">100</td><td class="p-1.5 border">1~10위</td><td class="p-1.5 border">200만 / 100만</td><td class="p-1.5 border">1억 / 1억</td><td class="p-1.5 border">10만</td><td class="p-1.5 border">15만</td><td class="p-1.5 border">1만</td></tr>
+          <tr><td class="p-1.5 border font-bold">A+</td><td class="p-1.5 border">90</td><td class="p-1.5 border">11~30위</td><td class="p-1.5 border">100만 / 50만</td><td class="p-1.5 border">7500만 / 7500만</td><td class="p-1.5 border">5만</td><td class="p-1.5 border">7만</td><td class="p-1.5 border">4천</td></tr>
+          <tr><td class="p-1.5 border font-bold">A</td><td class="p-1.5 border">80</td><td class="p-1.5 border">31~60위</td><td class="p-1.5 border">50만 / 25만</td><td class="p-1.5 border">5000만 / 5000만</td><td class="p-1.5 border">2.5만</td><td class="p-1.5 border">3.5만</td><td class="p-1.5 border">1.5천</td></tr>
+          <tr><td class="p-1.5 border font-bold">A-</td><td class="p-1.5 border">70</td><td class="p-1.5 border">61~100위</td><td class="p-1.5 border">35만 / 13만</td><td class="p-1.5 border">3500만 / 2500만</td><td class="p-1.5 border">1.2만</td><td class="p-1.5 border">1.5만</td><td class="p-1.5 border">7백</td></tr>
+          <tr><td class="p-1.5 border font-bold">B+</td><td class="p-1.5 border">60</td><td class="p-1.5 border">101~150위</td><td class="p-1.5 border">20만 / 7만</td><td class="p-1.5 border">2000만 / 1500만</td><td class="p-1.5 border">6천</td><td class="p-1.5 border">7천</td><td class="p-1.5 border">350</td></tr>
+          <tr><td class="p-1.5 border font-bold">B</td><td class="p-1.5 border">50</td><td class="p-1.5 border">151~250위</td><td class="p-1.5 border">10만 / 3만</td><td class="p-1.5 border">1000만 / 750만</td><td class="p-1.5 border">3천</td><td class="p-1.5 border">3천</td><td class="p-1.5 border">150</td></tr>
+          <tr><td class="p-1.5 border font-bold">B-</td><td class="p-1.5 border">40</td><td class="p-1.5 border">251~400위</td><td class="p-1.5 border">5만 / 1만</td><td class="p-1.5 border">500만 / 300만</td><td class="p-1.5 border">1.5천</td><td class="p-1.5 border">1.5천</td><td class="p-1.5 border">70</td></tr>
+          <tr><td class="p-1.5 border font-bold">C+</td><td class="p-1.5 border">30</td><td class="p-1.5 border">401~600위</td><td class="p-1.5 border">2.5만 / 5천</td><td class="p-1.5 border">250만 / 150만</td><td class="p-1.5 border">7백</td><td class="p-1.5 border">7백</td><td class="p-1.5 border">30</td></tr>
+          <tr><td class="p-1.5 border font-bold">C</td><td class="p-1.5 border">15</td><td class="p-1.5 border">601~1000위</td><td class="p-1.5 border">1만 / 2.5천</td><td class="p-1.5 border">100만 / 75만</td><td class="p-1.5 border">3백</td><td class="p-1.5 border">3백</td><td class="p-1.5 border">10</td></tr>
+          <tr><td class="p-1.5 border font-bold">D</td><td class="p-1.5 border">0</td><td class="p-1.5 border">1000위 밖</td><td class="p-1.5 border">미만</td><td class="p-1.5 border">미만</td><td class="p-1.5 border">3백 미만</td><td class="p-1.5 border">3백 미만</td><td class="p-1.5 border">10 미만</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_DATA = null;
+
+    const PTS = { "S":100,"A+":90,"A":80,"A-":70,"B+":60,"B":50,"B-":40,"C+":30,"C":15,"D":0 };
+    const TH = {
+      melon: [["S",10],["A+",30],["A",60],["A-",100],["B+",150],["B",250],["B-",400],["C+",600],["C",1000]],
+      album: {
+        "남": [["S",2000000],["A+",1000000],["A",500000],["A-",350000],["B+",200000],["B",100000],["B-",50000],["C+",25000],["C",10000]],
+        "여": [["S",1000000],["A+",500000],["A",250000],["A-",130000],["B+",70000],["B",30000],["B-",10000],["C+",5000],["C",2500]]
+      },
+      mv: {
+        "남": [["S",100000000],["A+",75000000],["A",50000000],["A-",35000000],["B+",20000000],["B",10000000],["B-",5000000],["C+",2500000],["C",1000000]],
+        "여": [["S",100000000],["A+",75000000],["A",50000000],["A-",25000000],["B+",15000000],["B",7500000],["B-",3000000],["C+",1500000],["C",750000]]
+      },
+      spotify: [["S",100000],["A+",50000],["A",25000],["A-",12000],["B+",6000],["B",3000],["B-",1500],["C+",700],["C",300]],
+      tiktok: [["S",150000],["A+",70000],["A",35000],["A-",15000],["B+",7000],["B",3000],["B-",1500],["C+",700],["C",300]],
+      twitter: [["S",10000],["A+",4000],["A",1500],["A-",700],["B+",350],["B",150],["B-",70],["C+",30],["C",10]]
+    };
+
+    let state = {
+      view: "main",
+      updatedAt: "",
+      artists: [],
+      endedArtists: [],
+      pendingEnded: JSON.parse(localStorage.getItem("kpop_ended_v4") || "[]"),
+      comebacks: JSON.parse(localStorage.getItem("kpop_comebacks_v3") || "[]"),
+      reverseRuns: JSON.parse(localStorage.getItem("kpop_reverse_v3") || "[]"),
+      category: "보이그룹",
+      query: "",
+      endedQuery: "",
+      page: 1,
+      pageSize: 50,
+      editingIndex: -1
+    };
+
+    function persistTrackers() {
+      localStorage.setItem("kpop_comebacks_v3", JSON.stringify(state.comebacks));
+      localStorage.setItem("kpop_reverse_v3", JSON.stringify(state.reverseRuns));
+      localStorage.setItem("kpop_ended_v4", JSON.stringify(state.pendingEnded));
+    }
+
+    function showToast(msg, type = "info") {
+      const bar = document.getElementById("toastBar");
+      bar.className = "rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium border shadow-sm " + (
+        type === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-900" :
+        type === "error" ? "bg-rose-50 border-rose-200 text-rose-900" :
+        "bg-indigo-50 border-indigo-200 text-indigo-900"
+      );
+      bar.textContent = msg;
+      bar.classList.remove("hidden");
+      setTimeout(() => bar.classList.add("hidden"), 5000);
+    }
+
+    function gradeLow(v, tiers) {
+      if (v === null || v === undefined || v === "" || Number(v) <= 0) return ["D", 0];
+      const n = Number(v);
+      for (const [g, lim] of tiers) if (n <= lim) return [g, PTS[g]];
+      return ["D", 0];
+    }
+    function gradeHigh(v, tiers) {
+      if (v === null || v === undefined || v === "") return ["D", 0];
+      const n = Number(v);
+      for (const [g, lim] of tiers) if (n >= lim) return [g, PTS[g]];
+      return ["D", 0];
+    }
+    function recomputeAll() {
+      for (const a of state.artists) {
+        const g = a.gender === "여" ? "여" : "남";
+        const [gm, sm] = gradeLow(a.melon_rank, TH.melon);
+        const [ga, sa] = gradeHigh(a.album_sales, TH.album[g]);
+        const [gv, sv] = gradeHigh(a.mv_views, TH.mv[g]);
+        const [gs, ss] = gradeHigh(a.spotify_growth, TH.spotify);
+        const [gk, sk] = gradeHigh(a.tiktok_growth, TH.tiktok);
+        const [gt, st] = gradeHigh(a.twitter_growth, TH.twitter);
+        a.grades = { melon: gm, album: ga, mv: gv, spotify: gs, tiktok: gk, twitter: gt };
+        a.scores = { melon: sm, album: sa, mv: sv, spotify: ss, tiktok: sk, twitter: st };
+        a.total_score = Math.round((sm*0.2 + sa*0.2 + sv*0.2 + ss*0.2 + sk*0.1 + st*0.1) * 100) / 100;
+        a.core4_avg = Math.round(((sm + sa + sv + ss) / 4) * 100) / 100;
+      }
+    }
+
+    function rankList(list) {
+      const sorted = [...list].sort((a, b) => {
+        if (b.total_score !== a.total_score) return b.total_score - a.total_score;
+        if (b.core4_avg !== a.core4_avg) return b.core4_avg - a.core4_avg;
+        return (a.artist_ko || a.artist).localeCompare(b.artist_ko || b.artist, "ko");
+      });
+      let prevKey = null, rank = 0;
+      return sorted.map((item, idx) => {
+        const key = `${item.total_score}|${item.core4_avg}`;
+        if (key !== prevKey) { rank = idx + 1; prevKey = key; }
+        return { ...item, displayRank: rank };
+      });
+    }
+
+    function fmtNum(v, unit = "") {
+      if (v === null || v === undefined || v === "") return "-";
+      const n = Number(v);
+      if (n >= 100000000) return (n / 100000000).toFixed(2).replace(/\.00$/, "") + "억" + unit;
+      if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, "") + "만" + unit;
+      return n.toLocaleString("ko-KR") + unit;
+    }
+
+    function badge(g) {
+      const cls = "grade-" + g.replace("+", "p").replace("-", "m");
+      return `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-bold ${cls}">${g}</span>`;
+    }
+
+    function daysElapsed(dateStr) {
+      if (!dateStr) return 0;
+      const diff = Date.now() - new Date(dateStr + "T00:00:00+09:00").getTime();
+      return Math.max(0, Math.floor(diff / 86400000));
+    }
+
+    function formatBilingualTitle(a) {
+      const ko = (a.artist_ko || "").trim();
+      const en = (a.artist_en || "").trim();
+      if (ko && en && ko.toLowerCase() !== en.toLowerCase()) {
+        return `${ko} <span class="text-xs font-medium text-slate-500">(${en})</span>`;
+      }
+      return ko || en || a.artist;
+    }
+
+    function populateArtistDatalist() {
+      const dl = document.getElementById("artistSuggestions");
+      dl.innerHTML = state.artists.map(a => {
+        const label = [a.artist_ko, a.artist_en].filter(Boolean).join(" / ") || a.artist;
+        return `<option value="${(a.artist_ko || a.artist).replace(/"/g, '&quot;')}">${label} (${a.category})</option>`;
+      }).join("");
+    }
+
+    function setView(v) {
+      state.view = v;
+      document.getElementById("mainView").classList.toggle("hidden", v !== "main");
+      document.getElementById("comebackView").classList.toggle("hidden", v !== "comeback");
+      document.getElementById("reverseView").classList.toggle("hidden", v !== "reverse");
+      document.getElementById("endedView").classList.toggle("hidden", v !== "ended");
+
+      const styles = (active) => active
+        ? "px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg bg-slate-900 text-white shadow-sm transition flex items-center gap-1.5"
+        : "px-3.5 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5";
+      document.getElementById("viewMainBtn").className = styles(v === "main");
+      document.getElementById("viewComebackBtn").className = styles(v === "comeback");
+      document.getElementById("viewReverseBtn").className = styles(v === "reverse");
+      document.getElementById("viewEndedBtn").className = styles(v === "ended");
+      render();
+    }
+
+    function renderComebackCards() {
+      const activeList = state.comebacks.filter(c => c.status !== "finalized");
+      const grid = document.getElementById("comebackCardsGrid");
+      if (!activeList.length) {
+        grid.innerHTML = `<div class="md:col-span-2 bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">현재 1~3주차 컴백 활동중인 팀이 없습니다. 우측 상단 <b>+ 컴백 신곡 입력</b>으로 추가해 주세요.</div>`;
+        return;
+      }
+      grid.innerHTML = activeList.map((cb) => {
+        const realIdx = state.comebacks.indexOf(cb);
+        const days = daysElapsed(cb.release_date);
+        const weekNum = Math.min(3, Math.floor(days / 7) + 1);
+        const pct = Math.min(100, Math.round((days / 21) * 100));
+        const isDone = days >= 21;
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-slate-100 text-slate-700">${cb.category}</span>
+                  ${cb.is_rookie ? '<span class="px-2 py-0.5 text-[11px] font-bold rounded bg-purple-100 text-purple-700">신인</span>' : '<span class="px-2 py-0.5 text-[11px] font-bold rounded bg-sky-100 text-sky-700">메인순위 동결중</span>'}
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded ${isDone ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${isDone ? '3주 집계 완료' : weekNum + '주차 · D+' + days}</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-900 mt-1.5">${cb.artist}${cb.artist_en ? ' (' + cb.artist_en + ')' : ''} <span class="text-sm font-medium text-slate-500">— ${cb.song}</span></h3>
+                <p class="text-[11px] text-slate-400">컴백일: ${cb.release_date} · MV: ${cb.mv_yt_id || cb.youtube_url ? '연결됨' : '자동 검색 예정'}</p>
+              </div>
+              <button data-cb-remove="${realIdx}" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5">삭제</button>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:${pct}%"></div></div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="text-slate-500 text-[11px]">3주 최고 멜론</div><div class="font-bold text-slate-900 mt-0.5">${cb.best_melon_rank ? cb.best_melon_rank + '위' : '집계 대기'}</div></div>
+              <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="text-slate-500 text-[11px]">유튜브 MV</div><div class="font-bold text-slate-900 mt-0.5">${cb.mv_views ? fmtNum(cb.mv_views) : '자동 추적'}</div></div>
+              <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="text-slate-500 text-[11px]">초동 판매량</div><div class="font-bold text-emerald-700 mt-0.5">${cb.album_sales ? fmtNum(cb.album_sales, '장') : '미입력'}</div></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+              <input data-cb-album-input="${realIdx}" type="number" min="0" value="${cb.album_sales ?? ''}" placeholder="초동 판매량 입력 (장)" class="flex-1 min-w-[130px] px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" />
+              <button data-cb-save-album="${realIdx}" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-white">초동 저장</button>
+              <button data-cb-finalize="${realIdx}" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">3주 완료 → 메인 반영</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderReverseCards() {
+      const activeList = state.reverseRuns.filter(r => r.active !== false);
+      const grid = document.getElementById("reverseCardsGrid");
+      if (!activeList.length) {
+        grid.innerHTML = `<div class="md:col-span-2 bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">현재 역주행 추적중인 곡이 없습니다. 상단 <b>역주행 등록</b> 버튼으로 추가해 주세요.</div>`;
+        return;
+      }
+      grid.innerHTML = activeList.map((rr) => {
+        const realIdx = state.reverseRuns.indexOf(rr);
+        return `
+          <div class="bg-white rounded-xl border border-amber-200 shadow-sm p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 text-amber-800">멜론 단독 추적중</span>
+                <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-slate-100 text-slate-600">${rr.category}</span>
+              </div>
+              <h3 class="text-base font-bold text-slate-900 mt-1.5">${rr.artist} <span class="text-sm font-medium text-slate-600">— ${rr.song}</span></h3>
+              <p class="text-xs text-slate-500 mt-0.5">시작일: ${rr.started_at} · 최고 멜론 순위: <b>${rr.best_melon_rank ? rr.best_melon_rank + '위' : '업데이트 대기'}</b></p>
+            </div>
+            <button data-rr-stop="${realIdx}" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 shrink-0">역주행 종료</button>
+          </div>`;
+      }).join("");
+    }
+
+    function renderEndedTable() {
+      const q = state.endedQuery.trim().toLowerCase();
+      const filtered = q
+        ? state.endedArtists.filter(e =>
+            (e.artist || "").toLowerCase().includes(q) ||
+            (e.artist_ko || "").toLowerCase().includes(q) ||
+            (e.artist_en || "").toLowerCase().includes(q) ||
+            (e.agency || "").toLowerCase().includes(q)
+          )
+        : state.endedArtists;
+      const tbody = document.getElementById("endedTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-slate-400 text-xs">표시할 활동 종료 아티스트가 없습니다.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map((e) => {
+        const realIdx = state.endedArtists.indexOf(e);
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5 text-xs text-slate-500">${e.category || '-'}</td>
+            <td class="px-4 py-2.5 font-semibold text-slate-800">${formatBilingualTitle(e)}</td>
+            <td class="px-4 py-2.5 text-xs text-slate-500">${e.agency || '-'}</td>
+            <td class="px-4 py-2.5 text-xs text-slate-500">${e.last_song || e.melon_song || '-'}</td>
+            <td class="px-4 py-2.5 text-right">
+              <button data-restore-ended="${realIdx}" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 transition">현역으로 복귀</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function render() {
+      const activeCbCnt = state.comebacks.filter(c => c.status !== "finalized").length;
+      const activeRrCnt = state.reverseRuns.filter(r => r.active !== false).length;
+      const endedCnt = state.endedArtists.length;
+      document.getElementById("activeCbCountPill").textContent = activeCbCnt;
+      document.getElementById("activeRrCountPill").textContent = activeRrCnt;
+      document.getElementById("endedCountPill").textContent = endedCnt;
+      const rrBadge = document.getElementById("reverseBadge");
+      rrBadge.textContent = activeRrCnt;
+      rrBadge.classList.toggle("hidden", activeRrCnt === 0);
+
+      if (state.view === "comeback") { renderComebackCards(); return; }
+      if (state.view === "reverse") { renderReverseCards(); return; }
+      if (state.view === "ended") { renderEndedTable(); return; }
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === state.category;
+        btn.className = active
+          ? "cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg bg-indigo-600 text-white shadow-sm transition"
+          : "cat-btn px-3 py-1.5 text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+
+      const catPool = state.category === "전체" ? state.artists : state.artists.filter(a => a.category === state.category);
+      const rankedPool = rankList(catPool);
+
+      const q = state.query.trim().toLowerCase();
+      const filtered = q
+        ? rankedPool.filter(a =>
+            (a.artist || "").toLowerCase().includes(q) ||
+            (a.artist_ko || "").toLowerCase().includes(q) ||
+            (a.artist_en || "").toLowerCase().includes(q) ||
+            (a.agency || "").toLowerCase().includes(q) ||
+            (a.melon_song || "").toLowerCase().includes(q)
+          )
+        : rankedPool;
+
+      document.getElementById("kpiCount").textContent = `${filtered.length.toLocaleString()}팀`;
+      document.getElementById("kpiTop1").textContent = rankedPool[0] ? `${rankedPool[0].artist_ko || rankedPool[0].artist} (${rankedPool[0].total_score.toFixed(1)}점)` : "-";
+      const avg = filtered.length ? (filtered.reduce((s, a) => s + a.total_score, 0) / filtered.length) : 0;
+      document.getElementById("kpiAvg").textContent = `${avg.toFixed(1)}점`;
+      document.getElementById("kpiTracking").textContent = `${activeCbCnt} / ${activeRrCnt} / ${endedCnt}`;
+      document.getElementById("metaLine").textContent =
+        `기준: ${state.updatedAt} · 가중치: 멜론20 · 초동20 · MV20 · 스포티파이20 · 틱톡10 · 트위터10`;
+
+      const activeCbNames = new Set(state.comebacks.filter(c => c.status !== "finalized").map(c => c.artist.toLowerCase()));
+      const activeRrNames = new Set(state.reverseRuns.filter(r => r.active !== false).map(r => r.artist.toLowerCase()));
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const slice = filtered.slice(start, start + state.pageSize);
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = slice.map(a => {
+        const origIdx = state.artists.findIndex(x => x.artist === a.artist && x.category === a.category);
+        const isCb = activeCbNames.has((a.artist_ko || a.artist).toLowerCase()) || activeCbNames.has(a.artist.toLowerCase());
+        const isRr = activeRrNames.has((a.artist_ko || a.artist).toLowerCase()) || activeRrNames.has(a.artist.toLowerCase());
+        return `
+          <tr data-idx="${origIdx}" class="hover:bg-indigo-50/50 cursor-pointer transition">
+            <td class="px-3 py-2.5 text-center font-bold ${a.displayRank <= 3 ? 'text-indigo-700' : 'text-slate-700'}">${a.displayRank}</td>
+            <td class="px-3 py-2.5">
+              <div class="font-semibold text-slate-900 flex items-center gap-1.5 flex-wrap">
+                <span>${formatBilingualTitle(a)}</span>
+                ${isCb ? '<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">컴백중(동결)</span>' : ''}
+                ${isRr ? '<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-800">역주행</span>' : ''}
+              </div>
+              <div class="text-xs text-slate-500 truncate max-w-xs">${a.agency ? a.agency + ' · ' : ''}${a.melon_song || '-'}</div>
+            </td>
+            <td class="px-3 py-2.5 text-right font-bold text-slate-900">${a.total_score.toFixed(1)}</td>
+            <td class="px-3 py-2.5 text-right text-xs text-slate-600">${a.core4_avg.toFixed(1)}</td>
+            <td class="px-2 py-2.5 text-center">${badge(a.grades.melon)}<div class="text-[11px] text-slate-500 mt-0.5">${a.melon_rank ? a.melon_rank + '위' : '밖'}</div></td>
+            <td class="px-2 py-2.5 text-center">${badge(a.grades.album)}<div class="text-[11px] text-slate-500 mt-0.5">${fmtNum(a.album_sales)}</div></td>
+            <td class="px-2 py-2.5 text-center">${badge(a.grades.mv)}<div class="text-[11px] text-slate-500 mt-0.5">${fmtNum(a.mv_views)}</div></td>
+            <td class="px-2 py-2.5 text-center">${badge(a.grades.spotify)}<div class="text-[11px] text-slate-500 mt-0.5">${fmtNum(a.spotify_growth)}</div></td>
+            <td class="px-2 py-2.5 text-center">${badge(a.grades.tiktok)}<div class="text-[11px] text-slate-500 mt-0.5">${fmtNum(a.tiktok_growth)}</div></td>
+            <td class="px-2 py-2.5 text-center">${badge(a.grades.twitter)}<div class="text-[11px] text-slate-500 mt-0.5">${fmtNum(a.twitter_growth)}</div></td>
+          </tr>`;
+      }).join("");
+
+      const pBar = document.getElementById("paginationBar");
+      pBar.innerHTML = `
+        <span>총 ${filtered.length}팀 중 ${filtered.length ? start + 1 : 0}–${Math.min(start + state.pageSize, filtered.length)} 표시</span>
+        <div class="flex items-center gap-1.5">
+          <button id="prevPage" class="px-2.5 py-1 rounded border border-slate-300 bg-white disabled:opacity-40" ${state.page <= 1 ? 'disabled' : ''}>이전</button>
+          <span class="px-2 font-medium">${state.page} / ${totalPages}</span>
+          <button id="nextPage" class="px-2.5 py-1 rounded border border-slate-300 bg-white disabled:opacity-40" ${state.page >= totalPages ? 'disabled' : ''}>다음</button>
+        </div>`;
+
+      document.getElementById("prevPage").addEventListener("click", () => { state.page--; render(); });
+      document.getElementById("nextPage").addEventListener("click", () => { state.page++; render(); });
+    }
+
+    function toggleModal(id, open) {
+      const m = document.getElementById(id);
+      m.classList.toggle("hidden", !open);
+      m.classList.toggle("flex", open);
+    }
+
+    document.getElementById("viewMainBtn").addEventListener("click", () => setView("main"));
+    document.getElementById("viewComebackBtn").addEventListener("click", () => setView("comeback"));
+    document.getElementById("viewReverseBtn").addEventListener("click", () => setView("reverse"));
+    document.getElementById("viewEndedBtn").addEventListener("click", () => setView("ended"));
+    document.getElementById("endedSearchInput").addEventListener("input", (e) => { state.endedQuery = e.target.value; renderEndedTable(); });
+
+    // Restore from Ended Archive
+    document.getElementById("endedTableBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-restore-ended]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.restoreEnded);
+      const item = state.endedArtists.splice(idx, 1)[0];
+      state.pendingEnded = state.pendingEnded.filter(x => x.artist !== item.artist);
+      state.artists.push({
+        category: item.category || "보이그룹",
+        gender: (item.category || "").startsWith("걸") || (item.category || "").startsWith("여") ? "여" : "남",
+        artist: item.artist,
+        artist_ko: item.artist_ko || item.artist,
+        artist_en: item.artist_en || "",
+        agency: item.agency || "",
+        debut: item.debut || "",
+        melon_song: item.last_song || item.melon_song || "",
+        album_song: item.last_song || "",
+        mv_song: item.last_song || "",
+        mv_yt_id: "",
+        mv_week: "",
+        melon_rank: item.melon_rank ?? null,
+        album_sales: item.album_sales ?? null,
+        mv_views: item.mv_views ?? null,
+        spotify_growth: item.spotify_growth ?? null,
+        tiktok_growth: item.tiktok_growth ?? null,
+        twitter_growth: item.twitter_growth ?? null
+      });
+      persistTrackers();
+      recomputeAll();
+      populateArtistDatalist();
+      render();
+      showToast(`'${item.artist}'이(가) 현역 랭킹으로 복귀되었습니다.`, "success");
+    });
+
+    // Comeback modal
+    function openComebackModal() {
+      document.getElementById("cbDate").value = new Date().toISOString().slice(0, 10);
+      toggleModal("comebackModal", true);
+    }
+    document.getElementById("openComebackBtn").addEventListener("click", openComebackModal);
+    document.getElementById("cbViewAddBtn").addEventListener("click", openComebackModal);
+    document.getElementById("closeComebackModal").addEventListener("click", () => toggleModal("comebackModal", false));
+    document.getElementById("cancelComebackBtn").addEventListener("click", () => toggleModal("comebackModal", false));
+
+    document.getElementById("cbArtist").addEventListener("change", (e) => {
+      const val = e.target.value.trim().toLowerCase();
+      const match = state.artists.find(a =>
+        (a.artist_ko || "").toLowerCase() === val || (a.artist_en || "").toLowerCase() === val || a.artist.toLowerCase() === val
+      );
+      if (match) {
+        document.getElementById("cbCategory").value = match.category;
+        document.getElementById("cbAgency").value = match.agency || "";
+        document.getElementById("cbArtistEn").value = match.artist_en || "";
+      }
+    });
+
+    document.getElementById("comebackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const artist = document.getElementById("cbArtist").value.trim();
+      const artist_en = document.getElementById("cbArtistEn").value.trim();
+      const category = document.getElementById("cbCategory").value;
+      const song = document.getElementById("cbSong").value.trim();
+      const release_date = document.getElementById("cbDate").value || new Date().toISOString().slice(0, 10);
+      const agency = document.getElementById("cbAgency").value.trim();
+      const youtube_url = document.getElementById("cbYoutube").value.trim();
+      if (!artist || !song) return;
+
+      const existing = state.artists.find(a =>
+        (a.artist_ko || "").toLowerCase() === artist.toLowerCase() || (a.artist_en || "").toLowerCase() === artist.toLowerCase() || a.artist.toLowerCase() === artist.toLowerCase()
+      );
+      state.comebacks.push({
+        id: "cb_" + Date.now(),
+        artist, artist_ko: artist, artist_en, category, agency, song, release_date,
+        is_rookie: !existing, youtube_url, mv_yt_id: "",
+        best_melon_rank: null, latest_melon_rank: null, mv_views: null, album_sales: null, status: "active"
+      });
+      persistTrackers();
+      e.target.reset();
+      toggleModal("comebackModal", false);
+      setView("comeback");
+      showToast(`'${artist} - ${song}'이(가) 컴백 활동중 창에 등록되었습니다. 3주 동안 전체 순위는 변동되지 않습니다.`, "success");
+    });
+
+    document.getElementById("comebackCardsGrid").addEventListener("click", (e) => {
+      const saveBtn = e.target.closest("button[data-cb-save-album]");
+      if (saveBtn) {
+        const idx = Number(saveBtn.dataset.cbSaveAlbum);
+        const val = document.querySelector(`input[data-cb-album-input="${idx}"]`).value.trim();
+        state.comebacks[idx].album_sales = val === "" ? null : Number(val);
+        persistTrackers();
+        renderComebackCards();
+        showToast(`'${state.comebacks[idx].artist}' 초동 판매량이 저장되었습니다.`, "success");
+        return;
+      }
+      const finBtn = e.target.closest("button[data-cb-finalize]");
+      if (finBtn) {
+        const idx = Number(finBtn.dataset.cbFinalize);
+        const cb = state.comebacks[idx];
+        let existing = state.artists.find(a =>
+          (a.artist_ko || "").toLowerCase() === cb.artist.toLowerCase() || a.artist.toLowerCase() === cb.artist.toLowerCase()
+        );
+        if (existing) {
+          existing.melon_song = cb.song; existing.album_song = cb.song; existing.mv_song = cb.song;
+          existing.mv_week = "3주차(고정)";
+          if (cb.best_melon_rank !== null) existing.melon_rank = cb.best_melon_rank;
+          if (cb.album_sales !== null) existing.album_sales = cb.album_sales;
+          if (cb.mv_views !== null) existing.mv_views = cb.mv_views;
+        } else {
+          state.artists.push({
+            category: cb.category,
+            gender: (cb.category.startsWith("걸") || cb.category.startsWith("여")) ? "여" : "남",
+            artist: cb.artist, artist_ko: cb.artist_ko || cb.artist, artist_en: cb.artist_en || "",
+            agency: cb.agency || "", debut: new Date().getFullYear(),
+            melon_song: cb.song, album_song: cb.song, mv_song: cb.song,
+            mv_yt_id: cb.mv_yt_id || "", mv_week: "3주차(고정)",
+            melon_rank: cb.best_melon_rank, album_sales: cb.album_sales, mv_views: cb.mv_views,
+            spotify_growth: null, tiktok_growth: null, twitter_growth: null
+          });
+          populateArtistDatalist();
+        }
+        cb.status = "finalized";
+        persistTrackers();
+        recomputeAll();
+        setView("main");
+        showToast(`'${cb.artist} - ${cb.song}' 3주 집계 결과가 메인 순위에 반영되었습니다.`, "success");
+        return;
+      }
+      const delBtn = e.target.closest("button[data-cb-remove]");
+      if (delBtn) {
+        state.comebacks.splice(Number(delBtn.dataset.cbRemove), 1);
+        persistTrackers();
+        render();
+      }
+    });
+
+    // Reverse run modal
+    function openReverseModal() { toggleModal("reverseModal", true); }
+    document.getElementById("openReverseBtn").addEventListener("click", openReverseModal);
+    document.getElementById("rrViewAddBtn").addEventListener("click", openReverseModal);
+    document.getElementById("closeReverseModal").addEventListener("click", () => toggleModal("reverseModal", false));
+    document.getElementById("cancelReverseBtn").addEventListener("click", () => toggleModal("reverseModal", false));
+    document.getElementById("rrArtist").addEventListener("change", (e) => {
+      const v = e.target.value.trim().toLowerCase();
+      const match = state.artists.find(a => (a.artist_ko || "").toLowerCase() === v || (a.artist_en || "").toLowerCase() === v || a.artist.toLowerCase() === v);
+      if (match) document.getElementById("rrCategory").value = match.category;
+    });
+    document.getElementById("reverseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const artist = document.getElementById("rrArtist").value.trim();
+      const category = document.getElementById("rrCategory").value;
+      const song = document.getElementById("rrSong").value.trim();
+      if (!artist || !song) return;
+      state.reverseRuns.push({ id: "rr_" + Date.now(), artist, category, song, started_at: new Date().toISOString().slice(0, 10), best_melon_rank: null, latest_melon_rank: null, active: true });
+      persistTrackers();
+      e.target.reset();
+      toggleModal("reverseModal", false);
+      setView("reverse");
+      showToast(`'${artist} - ${song}' 역주행 추적이 시작되었습니다.`, "success");
+    });
+    document.getElementById("reverseCardsGrid").addEventListener("click", (e) => {
+      const stopBtn = e.target.closest("button[data-rr-stop]");
+      if (!stopBtn) return;
+      const idx = Number(stopBtn.dataset.rrStop);
+      state.reverseRuns[idx].active = false;
+      persistTrackers();
+      render();
+      showToast(`'${state.reverseRuns[idx].artist}' 역주행 추적을 종료했습니다.`, "info");
+    });
+
+    // GitHub Sync
+    function loadGhConfig() {
+      document.getElementById("ghRepo").value = localStorage.getItem("kpop_gh_repo") || "";
+      document.getElementById("ghBranch").value = localStorage.getItem("kpop_gh_branch") || "main";
+      document.getElementById("ghToken").value = localStorage.getItem("kpop_gh_token") || "";
+    }
+    function saveGhConfig() {
+      localStorage.setItem("kpop_gh_repo", document.getElementById("ghRepo").value.trim());
+      localStorage.setItem("kpop_gh_branch", document.getElementById("ghBranch").value.trim() || "main");
+      localStorage.setItem("kpop_gh_token", document.getElementById("ghToken").value.trim());
+    }
+    function setUpdateStatus(html, type = "info") {
+      const box = document.getElementById("updateStatusBox");
+      box.className = "rounded-xl p-3 text-xs border " + (
+        type === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-900" :
+        type === "error" ? "bg-rose-50 border-rose-200 text-rose-900" :
+        "bg-indigo-50 border-indigo-200 text-indigo-900"
+      );
+      box.innerHTML = html;
+      box.classList.remove("hidden");
+    }
+    async function commitJsonFile(repo, branch, path, data, msg, headers) {
+      let sha = undefined;
+      const getRes = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`, { headers });
+      if (getRes.ok) sha = (await getRes.json()).sha;
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+      const putRes = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, content: encoded, branch, ...(sha ? { sha } : {}) })
+      });
+      if (!putRes.ok) throw new Error(`${path} 저장 실패 (${putRes.status})`);
+    }
+    async function runImmediateUpdate() {
+      saveGhConfig();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const token = document.getElementById("ghToken").value.trim();
+      if (!repo || !repo.includes("/") || !token) {
+        setUpdateStatus("GitHub 저장소(예: <b>아이디/저장소명</b>)와 Fine-grained PAT를 입력해 주세요.", "error");
+        return;
+      }
+      const headers = { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28" };
+      const btn = document.getElementById("triggerNowBtn");
+      btn.disabled = true; btn.textContent = "요청 중...";
+      try {
+        setUpdateStatus("1/4. 컴백 목록(data/comebacks.json) 동기화 중...", "info");
+        await commitJsonFile(repo, branch, "data/comebacks.json", state.comebacks, "chore: sync comebacks", headers);
+        setUpdateStatus("2/4. 역주행 목록(data/reverse_runs.json) 동기화 중...", "info");
+        await commitJsonFile(repo, branch, "data/reverse_runs.json", state.reverseRuns, "chore: sync reverse runs", headers);
+        setUpdateStatus("3/4. 활동 종료 목록(data/ended_artists.json) 동기화 중...", "info");
+        await commitJsonFile(repo, branch, "data/ended_artists.json", state.pendingEnded, "chore: sync ended artists", headers);
+        setUpdateStatus("4/4. GitHub Actions 즉시 업데이트 실행 중...", "info");
+        const dispRes = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/weekly_update.yml/dispatches`, {
+          method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify({ ref: branch })
+        });
+        if (!dispRes.ok) throw new Error(`워크플로우 실행 실패 (${dispRes.status})`);
+        setUpdateStatus(`즉시 업데이트를 시작했습니다! 약 1~2분 뒤 자동 반영됩니다. <a href="https://github.com/${repo}/actions" target="_blank" class="underline font-bold">진행 상황 보기 &rarr;</a>`, "success");
+      } catch (err) {
+        setUpdateStatus(`오류: ${err.message} — 저장소명·브랜치·PAT 권한을 확인해 주세요.`, "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "지금 즉시 업데이트 실행";
+      }
+    }
+
+    document.getElementById("openUpdateBtn").addEventListener("click", () => { loadGhConfig(); toggleModal("updateModal", true); });
+    document.getElementById("closeUpdateModal").addEventListener("click", () => toggleModal("updateModal", false));
+    document.getElementById("saveGhConfigBtn").addEventListener("click", () => { saveGhConfig(); setUpdateStatus("GitHub 연동 설정이 저장되었습니다.", "success"); });
+    document.getElementById("triggerNowBtn").addEventListener("click", runImmediateUpdate);
+
+    // Row Edit & Move to Ended
+    function openEdit(idx) {
+      const a = state.artists[idx];
+      if (!a) return;
+      state.editingIndex = idx;
+      document.getElementById("modalArtist").textContent = a.artist_ko || a.artist;
+      document.getElementById("modalSub").textContent = `${a.category} (${a.gender} 기준)`;
+      document.getElementById("inKo").value = a.artist_ko || "";
+      document.getElementById("inEn").value = a.artist_en || "";
+      document.getElementById("inAgency").value = a.agency || "";
+      document.getElementById("inSong").value = a.melon_song || "";
+      document.getElementById("inMelon").value = a.melon_rank ?? "";
+      document.getElementById("inAlbum").value = a.album_sales ?? "";
+      document.getElementById("inMv").value = a.mv_views ?? "";
+      document.getElementById("inSpotify").value = a.spotify_growth ?? "";
+      document.getElementById("inTiktok").value = a.tiktok_growth ?? "";
+      document.getElementById("inTwitter").value = a.twitter_growth ?? "";
+      toggleModal("editModal", true);
+    }
+    function parseOptInt(id) {
+      const v = document.getElementById(id).value.trim();
+      return v === "" ? null : Number(v);
+    }
+    document.getElementById("tableBody").addEventListener("click", (e) => {
+      const tr = e.target.closest("tr[data-idx]");
+      if (tr) openEdit(Number(tr.dataset.idx));
+    });
+    document.getElementById("closeEditModal").addEventListener("click", () => toggleModal("editModal", false));
+    document.getElementById("cancelEditBtn").addEventListener("click", () => toggleModal("editModal", false));
+    document.getElementById("saveEditBtn").addEventListener("click", () => {
+      const a = state.artists[state.editingIndex];
+      if (!a) return;
+      a.artist_ko = document.getElementById("inKo").value.trim();
+      a.artist_en = document.getElementById("inEn").value.trim();
+      a.agency = document.getElementById("inAgency").value.trim();
+      a.melon_song = document.getElementById("inSong").value.trim();
+      a.melon_rank = parseOptInt("inMelon");
+      a.album_sales = parseOptInt("inAlbum");
+      a.mv_views = parseOptInt("inMv");
+      a.spotify_growth = parseOptInt("inSpotify");
+      a.tiktok_growth = parseOptInt("inTiktok");
+      a.twitter_growth = parseOptInt("inTwitter");
+      recomputeAll();
+      toggleModal("editModal", false);
+      render();
+    });
+
+    document.getElementById("moveToEndedBtn").addEventListener("click", () => {
+      const a = state.artists[state.editingIndex];
+      if (!a) return;
+      state.artists.splice(state.editingIndex, 1);
+      const archived = { ...a, last_song: a.melon_song, ended: true, ended_at: new Date().toISOString().slice(0, 10) };
+      state.endedArtists.unshift(archived);
+      state.pendingEnded.push({ artist: a.artist, artist_ko: a.artist_ko, artist_en: a.artist_en, category: a.category, ended: true });
+      persistTrackers();
+      recomputeAll();
+      populateArtistDatalist();
+      toggleModal("editModal", false);
+      render();
+      showToast(`'${a.artist_ko || a.artist}'이(가) 활동 종료(해체) 아카이브로 이동되었습니다.`, "info");
+    });
+
+    document.getElementById("categoryTabs").addEventListener("click", (e) => { const b = e.target.closest(".cat-btn"); if (!b) return; state.category = b.dataset.cat; state.page = 1; render(); });
+    document.getElementById("searchInput").addEventListener("input", (e) => { state.query = e.target.value; state.page = 1; render(); });
+    document.getElementById("pageSizeSelect").addEventListener("change", (e) => { state.pageSize = Number(e.target.value); state.page = 1; render(); });
+    document.getElementById("openRulesBtn").addEventListener("click", () => toggleModal("rulesModal", true));
+    document.getElementById("closeRulesModal").addEventListener("click", () => toggleModal("rulesModal", false));
+
+    document.getElementById("jsonUpload").addEventListener("change", (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.artists)) {
+            state.updatedAt = parsed.updated_at || "업로드 데이터";
+            state.artists = parsed.artists;
+            if (Array.isArray(parsed.ended_artists)) state.endedArtists = parsed.ended_artists;
+            if (Array.isArray(parsed.comebacks)) state.comebacks = parsed.comebacks;
+            if (Array.isArray(parsed.reverse_runs)) state.reverseRuns = parsed.reverse_runs;
+            persistTrackers(); recomputeAll(); populateArtistDatalist(); state.page = 1; render();
+          }
+        } catch (_) {}
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const payload = { updated_at: state.updatedAt, total_active: state.artists.length, artists: state.artists, comebacks: state.comebacks, reverse_runs: state.reverseRuns, ended_artists: state.endedArtists };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ranking.json"; a.click();
+    });
+
+    async function init() {
+      if (INITIAL_DATA && Array.isArray(INITIAL_DATA.artists)) {
+        state.updatedAt = INITIAL_DATA.updated_at || "2026-12";
+        state.artists = INITIAL_DATA.artists;
+        state.endedArtists = INITIAL_DATA.ended_artists || [];
+        recomputeAll();
+        populateArtistDatalist();
+        setView("main");
+        return;
+      }
+      try {
+        const res = await fetch("./ranking.json?t=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          state.updatedAt = data.updated_at || "";
+          state.artists = data.artists || [];
+          if (Array.isArray(data.ended_artists)) state.endedArtists = data.ended_artists;
+          if (Array.isArray(data.comebacks) && data.comebacks.length && !state.comebacks.length) state.comebacks = data.comebacks;
+          if (Array.isArray(data.reverse_runs) && data.reverse_runs.length && !state.reverseRuns.length) state.reverseRuns = data.reverse_runs;
+          recomputeAll();
+          populateArtistDatalist();
+          setView("main");
+        }
+      } catch (err) {
+        console.warn("ranking.json 로드 실패", err);
+      }
+
+    }
+    init();
+  </script>
+</body>
+</html>
