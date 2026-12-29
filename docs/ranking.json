@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 14:10 KST",
+  "updated_at": "2026-12-29 15:15 KST",
   "total_active": 499,
   "weights": {
     "melon": 0.2,
@@ -175,8 +175,8 @@
       "total_score": 67.0,
       "core4_avg": 70.0,
       "rank": 4,
-      "prev_rank": 5,
-      "rank_diff": 1
+      "prev_rank": 4,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -217,8 +217,8 @@
       "total_score": 65.0,
       "core4_avg": 70.0,
       "rank": 5,
-      "prev_rank": 4,
-      "rank_diff": -1
+      "prev_rank": 5,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -511,8 +511,8 @@
       "total_score": 52.0,
       "core4_avg": 53.75,
       "rank": 12,
-      "prev_rank": 14,
-      "rank_diff": 2
+      "prev_rank": 12,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -595,8 +595,8 @@
       "total_score": 51.5,
       "core4_avg": 62.5,
       "rank": 14,
-      "prev_rank": 12,
-      "rank_diff": -2
+      "prev_rank": 14,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -950,7 +950,7 @@
       "melon_rank": 179,
       "album_sales": 138300,
       "mv_views": 4980000,
-      "spotify_growth": 1084,
+      "spotify_growth": 1037,
       "tiktok_growth": 7660,
       "twitter_growth": 153,
       "spotify_monthly_ref": 212,
@@ -1897,8 +1897,8 @@
       "total_score": 26.0,
       "core4_avg": 23.75,
       "rank": 45,
-      "prev_rank": 46,
-      "rank_diff": 1
+      "prev_rank": 45,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -1939,8 +1939,8 @@
       "total_score": 25.5,
       "core4_avg": 30.0,
       "rank": 46,
-      "prev_rank": 47,
-      "rank_diff": 1
+      "prev_rank": 46,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -1981,8 +1981,8 @@
       "total_score": 25.5,
       "core4_avg": 30.0,
       "rank": 46,
-      "prev_rank": 47,
-      "rank_diff": 1
+      "prev_rank": 46,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2023,8 +2023,8 @@
       "total_score": 24.0,
       "core4_avg": 22.5,
       "rank": 48,
-      "prev_rank": 50,
-      "rank_diff": 2
+      "prev_rank": 48,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2065,8 +2065,8 @@
       "total_score": 23.5,
       "core4_avg": 27.5,
       "rank": 49,
-      "prev_rank": 51,
-      "rank_diff": 2
+      "prev_rank": 49,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2107,8 +2107,8 @@
       "total_score": 23.0,
       "core4_avg": 28.75,
       "rank": 50,
-      "prev_rank": 43,
-      "rank_diff": -7
+      "prev_rank": 50,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2149,8 +2149,8 @@
       "total_score": 23.0,
       "core4_avg": 28.75,
       "rank": 50,
-      "prev_rank": 52,
-      "rank_diff": 2
+      "prev_rank": 50,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2191,8 +2191,8 @@
       "total_score": 22.0,
       "core4_avg": 22.5,
       "rank": 52,
-      "prev_rank": 53,
-      "rank_diff": 1
+      "prev_rank": 52,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2233,8 +2233,8 @@
       "total_score": 21.5,
       "core4_avg": 25.0,
       "rank": 53,
-      "prev_rank": 54,
-      "rank_diff": 1
+      "prev_rank": 53,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2275,8 +2275,8 @@
       "total_score": 21.0,
       "core4_avg": 26.25,
       "rank": 54,
-      "prev_rank": 55,
-      "rank_diff": 1
+      "prev_rank": 54,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -2317,8 +2317,8 @@
       "total_score": 21.0,
       "core4_avg": 26.25,
       "rank": 54,
-      "prev_rank": 49,
-      "rank_diff": -5
+      "prev_rank": 54,
+      "rank_diff": 0
     },
     {
       "category": "보이그룹",
@@ -3176,7 +3176,7 @@
       "melon_rank": null,
       "album_sales": 10200,
       "mv_views": 4200000,
-      "spotify_growth": 21,
+      "spotify_growth": 31,
       "tiktok_growth": 3663,
       "twitter_growth": 15,
       "spotify_monthly_ref": 1,
@@ -3470,7 +3470,7 @@
       "melon_rank": null,
       "album_sales": 29500,
       "mv_views": 3020000,
-      "spotify_growth": 72,
+      "spotify_growth": 63,
       "tiktok_growth": 489,
       "twitter_growth": -8,
       "spotify_monthly_ref": 2,
@@ -5444,7 +5444,7 @@
       "melon_rank": null,
       "album_sales": 1000,
       "mv_views": 50000,
-      "spotify_growth": 39,
+      "spotify_growth": 24,
       "tiktok_growth": 19,
       "twitter_growth": 18,
       "spotify_monthly_ref": 0,
@@ -5654,7 +5654,7 @@
       "melon_rank": null,
       "album_sales": 9180,
       "mv_views": 750000,
-      "spotify_growth": 12,
+      "spotify_growth": 9,
       "tiktok_growth": -42,
       "twitter_growth": 2,
       "spotify_monthly_ref": 12,
@@ -5990,7 +5990,7 @@
       "melon_rank": null,
       "album_sales": 3600,
       "mv_views": 850000,
-      "spotify_growth": 7,
+      "spotify_growth": 8,
       "tiktok_growth": -3,
       "twitter_growth": -1,
       "spotify_monthly_ref": 1,
@@ -6158,7 +6158,7 @@
       "melon_rank": null,
       "album_sales": 3080,
       "mv_views": 290000,
-      "spotify_growth": 102,
+      "spotify_growth": 85,
       "tiktok_growth": 118,
       "twitter_growth": -2,
       "spotify_monthly_ref": 2,
@@ -6937,8 +6937,8 @@
       "total_score": 67.0,
       "core4_avg": 80.0,
       "rank": 7,
-      "prev_rank": 8,
-      "rank_diff": 1
+      "prev_rank": 7,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -6979,8 +6979,8 @@
       "total_score": 66.0,
       "core4_avg": 75.0,
       "rank": 8,
-      "prev_rank": 7,
-      "rank_diff": -1
+      "prev_rank": 8,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7063,8 +7063,8 @@
       "total_score": 63.0,
       "core4_avg": 72.5,
       "rank": 10,
-      "prev_rank": 11,
-      "rank_diff": 1
+      "prev_rank": 10,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7105,8 +7105,8 @@
       "total_score": 62.0,
       "core4_avg": 67.5,
       "rank": 11,
-      "prev_rank": 10,
-      "rank_diff": -1
+      "prev_rank": 11,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7189,8 +7189,8 @@
       "total_score": 57.0,
       "core4_avg": 60.0,
       "rank": 13,
-      "prev_rank": 14,
-      "rank_diff": 1
+      "prev_rank": 13,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7231,8 +7231,8 @@
       "total_score": 55.5,
       "core4_avg": 67.5,
       "rank": 14,
-      "prev_rank": 13,
-      "rank_diff": -1
+      "prev_rank": 14,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7292,7 +7292,7 @@
       "melon_rank": 1,
       "album_sales": null,
       "mv_views": 32230000,
-      "spotify_growth": 5878,
+      "spotify_growth": 5347,
       "tiktok_growth": 11246,
       "twitter_growth": 81,
       "spotify_monthly_ref": 355,
@@ -7357,8 +7357,8 @@
       "total_score": 52.0,
       "core4_avg": 60.0,
       "rank": 17,
-      "prev_rank": 18,
-      "rank_diff": 1
+      "prev_rank": 17,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7399,8 +7399,8 @@
       "total_score": 52.0,
       "core4_avg": 55.0,
       "rank": 18,
-      "prev_rank": 17,
-      "rank_diff": -1
+      "prev_rank": 18,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7567,8 +7567,8 @@
       "total_score": 45.0,
       "core4_avg": 52.5,
       "rank": 22,
-      "prev_rank": 24,
-      "rank_diff": 2
+      "prev_rank": 22,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7609,8 +7609,8 @@
       "total_score": 45.0,
       "core4_avg": 51.25,
       "rank": 23,
-      "prev_rank": 22,
-      "rank_diff": -1
+      "prev_rank": 23,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7651,8 +7651,8 @@
       "total_score": 44.0,
       "core4_avg": 45.0,
       "rank": 24,
-      "prev_rank": 23,
-      "rank_diff": -1
+      "prev_rank": 24,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -7880,7 +7880,7 @@
       "melon_rank": null,
       "album_sales": 111300,
       "mv_views": 16820000,
-      "spotify_growth": 380,
+      "spotify_growth": 370,
       "tiktok_growth": 2489,
       "twitter_growth": 43,
       "spotify_monthly_ref": 31,
@@ -8029,8 +8029,8 @@
       "total_score": 31.0,
       "core4_avg": 38.75,
       "rank": 33,
-      "prev_rank": 35,
-      "rank_diff": 2
+      "prev_rank": 33,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8071,8 +8071,8 @@
       "total_score": 30.0,
       "core4_avg": 37.5,
       "rank": 34,
-      "prev_rank": 33,
-      "rank_diff": -1
+      "prev_rank": 34,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8113,8 +8113,8 @@
       "total_score": 30.0,
       "core4_avg": 26.25,
       "rank": 35,
-      "prev_rank": 34,
-      "rank_diff": -1
+      "prev_rank": 35,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8155,8 +8155,8 @@
       "total_score": 28.0,
       "core4_avg": 35.0,
       "rank": 36,
-      "prev_rank": 35,
-      "rank_diff": -1
+      "prev_rank": 36,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8197,8 +8197,8 @@
       "total_score": 27.0,
       "core4_avg": 33.75,
       "rank": 37,
-      "prev_rank": 40,
-      "rank_diff": 3
+      "prev_rank": 37,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8239,8 +8239,8 @@
       "total_score": 26.0,
       "core4_avg": 32.5,
       "rank": 38,
-      "prev_rank": 37,
-      "rank_diff": -1
+      "prev_rank": 38,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8281,8 +8281,8 @@
       "total_score": 26.0,
       "core4_avg": 32.5,
       "rank": 38,
-      "prev_rank": 37,
-      "rank_diff": -1
+      "prev_rank": 38,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8323,8 +8323,8 @@
       "total_score": 26.0,
       "core4_avg": 32.5,
       "rank": 38,
-      "prev_rank": 37,
-      "rank_diff": -1
+      "prev_rank": 38,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8365,8 +8365,8 @@
       "total_score": 25.0,
       "core4_avg": 31.25,
       "rank": 41,
-      "prev_rank": 43,
-      "rank_diff": 2
+      "prev_rank": 41,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8407,8 +8407,8 @@
       "total_score": 24.0,
       "core4_avg": 30.0,
       "rank": 42,
-      "prev_rank": 40,
-      "rank_diff": -2
+      "prev_rank": 42,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8449,8 +8449,8 @@
       "total_score": 23.0,
       "core4_avg": 28.75,
       "rank": 43,
-      "prev_rank": 42,
-      "rank_diff": -1
+      "prev_rank": 43,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -8468,7 +8468,7 @@
       "melon_rank": null,
       "album_sales": 21900,
       "mv_views": 3600000,
-      "spotify_growth": 333,
+      "spotify_growth": 399,
       "tiktok_growth": 515,
       "twitter_growth": 14,
       "spotify_monthly_ref": 27,
@@ -8972,7 +8972,7 @@
       "melon_rank": null,
       "album_sales": 17900,
       "mv_views": 3260000,
-      "spotify_growth": 12,
+      "spotify_growth": 17,
       "tiktok_growth": -6,
       "twitter_growth": -6,
       "spotify_monthly_ref": 9,
@@ -9373,8 +9373,8 @@
       "total_score": 9.0,
       "core4_avg": 11.25,
       "rank": 63,
-      "prev_rank": 72,
-      "rank_diff": 9
+      "prev_rank": 63,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9499,8 +9499,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 68,
-      "prev_rank": 67,
-      "rank_diff": -1
+      "prev_rank": 68,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9541,8 +9541,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 68,
-      "prev_rank": 67,
-      "rank_diff": -1
+      "prev_rank": 68,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9583,8 +9583,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 68,
-      "prev_rank": 67,
-      "rank_diff": -1
+      "prev_rank": 68,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9625,8 +9625,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 68,
-      "prev_rank": 67,
-      "rank_diff": -1
+      "prev_rank": 68,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9667,8 +9667,8 @@
       "total_score": 7.5,
       "core4_avg": 7.5,
       "rank": 72,
-      "prev_rank": 71,
-      "rank_diff": -1
+      "prev_rank": 72,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9709,8 +9709,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 73,
-      "prev_rank": 72,
-      "rank_diff": -1
+      "prev_rank": 73,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9751,8 +9751,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 73,
-      "prev_rank": 72,
-      "rank_diff": -1
+      "prev_rank": 73,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9770,7 +9770,7 @@
       "melon_rank": null,
       "album_sales": null,
       "mv_views": 2330000,
-      "spotify_growth": 14,
+      "spotify_growth": 28,
       "tiktok_growth": -1,
       "twitter_growth": 2,
       "spotify_monthly_ref": 1,
@@ -9793,8 +9793,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 73,
-      "prev_rank": 72,
-      "rank_diff": -1
+      "prev_rank": 73,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9835,8 +9835,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 73,
-      "prev_rank": 72,
-      "rank_diff": -1
+      "prev_rank": 73,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9877,8 +9877,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 73,
-      "prev_rank": 72,
-      "rank_diff": -1
+      "prev_rank": 73,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -9919,8 +9919,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 73,
-      "prev_rank": 72,
-      "rank_diff": -1
+      "prev_rank": 73,
+      "rank_diff": 0
     },
     {
       "category": "걸그룹",
@@ -11011,8 +11011,8 @@
       "total_score": 37.0,
       "core4_avg": 46.25,
       "rank": 12,
-      "prev_rank": 15,
-      "rank_diff": 3
+      "prev_rank": 12,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11053,8 +11053,8 @@
       "total_score": 37.0,
       "core4_avg": 35.0,
       "rank": 13,
-      "prev_rank": 12,
-      "rank_diff": -1
+      "prev_rank": 13,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11095,8 +11095,8 @@
       "total_score": 36.5,
       "core4_avg": 43.75,
       "rank": 14,
-      "prev_rank": 13,
-      "rank_diff": -1
+      "prev_rank": 14,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11137,8 +11137,8 @@
       "total_score": 36.0,
       "core4_avg": 45.0,
       "rank": 15,
-      "prev_rank": 14,
-      "rank_diff": -1
+      "prev_rank": 15,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11179,8 +11179,8 @@
       "total_score": 34.0,
       "core4_avg": 42.5,
       "rank": 16,
-      "prev_rank": 15,
-      "rank_diff": -1
+      "prev_rank": 16,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11221,8 +11221,8 @@
       "total_score": 34.0,
       "core4_avg": 42.5,
       "rank": 16,
-      "prev_rank": 15,
-      "rank_diff": -1
+      "prev_rank": 16,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11263,8 +11263,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 18,
-      "prev_rank": 19,
-      "rank_diff": 1
+      "prev_rank": 18,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11305,8 +11305,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 18,
-      "prev_rank": 19,
-      "rank_diff": 1
+      "prev_rank": 18,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11347,8 +11347,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 18,
-      "prev_rank": 19,
-      "rank_diff": 1
+      "prev_rank": 18,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11389,8 +11389,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 18,
-      "prev_rank": 19,
-      "rank_diff": 1
+      "prev_rank": 18,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11431,8 +11431,8 @@
       "total_score": 30.0,
       "core4_avg": 37.5,
       "rank": 22,
-      "prev_rank": 23,
-      "rank_diff": 1
+      "prev_rank": 22,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -11473,8 +11473,8 @@
       "total_score": 30.0,
       "core4_avg": 37.5,
       "rank": 22,
-      "prev_rank": 18,
-      "rank_diff": -4
+      "prev_rank": 22,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12649,8 +12649,8 @@
       "total_score": 18.0,
       "core4_avg": 22.5,
       "rank": 51,
-      "prev_rank": 52,
-      "rank_diff": 1
+      "prev_rank": 51,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12691,8 +12691,8 @@
       "total_score": 18.0,
       "core4_avg": 22.5,
       "rank": 51,
-      "prev_rank": 52,
-      "rank_diff": 1
+      "prev_rank": 51,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12733,8 +12733,8 @@
       "total_score": 18.0,
       "core4_avg": 22.5,
       "rank": 51,
-      "prev_rank": 52,
-      "rank_diff": 1
+      "prev_rank": 51,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12775,8 +12775,8 @@
       "total_score": 17.0,
       "core4_avg": 21.25,
       "rank": 54,
-      "prev_rank": 55,
-      "rank_diff": 1
+      "prev_rank": 54,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12817,8 +12817,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 56,
-      "rank_diff": 1
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12859,8 +12859,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 56,
-      "rank_diff": 1
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12901,8 +12901,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 56,
-      "rank_diff": 1
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12943,8 +12943,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 56,
-      "rank_diff": 1
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -12985,8 +12985,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 56,
-      "rank_diff": 1
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -13027,8 +13027,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 56,
-      "rank_diff": 1
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -13069,8 +13069,8 @@
       "total_score": 16.0,
       "core4_avg": 20.0,
       "rank": 55,
-      "prev_rank": 48,
-      "rank_diff": -7
+      "prev_rank": 55,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14581,8 +14581,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14623,8 +14623,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14665,8 +14665,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14707,8 +14707,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14749,8 +14749,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14791,8 +14791,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14833,8 +14833,8 @@
       "total_score": 8.0,
       "core4_avg": 10.0,
       "rank": 97,
-      "prev_rank": 98,
-      "rank_diff": 1
+      "prev_rank": 97,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14875,8 +14875,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14917,8 +14917,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -14959,8 +14959,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15001,8 +15001,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15043,8 +15043,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15085,8 +15085,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15127,8 +15127,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15169,8 +15169,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15211,8 +15211,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15253,8 +15253,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15295,8 +15295,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15337,8 +15337,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15379,8 +15379,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15421,8 +15421,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15463,8 +15463,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 83,
-      "rank_diff": -21
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15505,8 +15505,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15547,8 +15547,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -15589,8 +15589,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 104,
-      "prev_rank": 105,
-      "rank_diff": 1
+      "prev_rank": 104,
+      "rank_diff": 0
     },
     {
       "category": "남자솔로",
@@ -17689,8 +17689,8 @@
       "total_score": 46.0,
       "core4_avg": 57.5,
       "rank": 7,
-      "prev_rank": 9,
-      "rank_diff": 2
+      "prev_rank": 7,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -17731,8 +17731,8 @@
       "total_score": 44.0,
       "core4_avg": 55.0,
       "rank": 8,
-      "prev_rank": 7,
-      "rank_diff": -1
+      "prev_rank": 8,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -17773,8 +17773,8 @@
       "total_score": 44.0,
       "core4_avg": 55.0,
       "rank": 8,
-      "prev_rank": 7,
-      "rank_diff": -1
+      "prev_rank": 8,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -17815,8 +17815,8 @@
       "total_score": 43.0,
       "core4_avg": 53.75,
       "rank": 10,
-      "prev_rank": 9,
-      "rank_diff": -1
+      "prev_rank": 10,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -17941,8 +17941,8 @@
       "total_score": 37.0,
       "core4_avg": 46.25,
       "rank": 12,
-      "prev_rank": 14,
-      "rank_diff": 2
+      "prev_rank": 12,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -17983,8 +17983,8 @@
       "total_score": 36.0,
       "core4_avg": 45.0,
       "rank": 14,
-      "prev_rank": 13,
-      "rank_diff": -1
+      "prev_rank": 14,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18067,8 +18067,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 16,
-      "prev_rank": 15,
-      "rank_diff": -1
+      "prev_rank": 16,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18109,8 +18109,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 16,
-      "prev_rank": 15,
-      "rank_diff": -1
+      "prev_rank": 16,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18151,8 +18151,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 16,
-      "prev_rank": 15,
-      "rank_diff": -1
+      "prev_rank": 16,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18193,8 +18193,8 @@
       "total_score": 32.0,
       "core4_avg": 40.0,
       "rank": 16,
-      "prev_rank": 15,
-      "rank_diff": -1
+      "prev_rank": 16,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18445,8 +18445,8 @@
       "total_score": 28.0,
       "core4_avg": 35.0,
       "rank": 25,
-      "prev_rank": 26,
-      "rank_diff": 1
+      "prev_rank": 25,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18487,8 +18487,8 @@
       "total_score": 27.0,
       "core4_avg": 33.75,
       "rank": 26,
-      "prev_rank": 27,
-      "rank_diff": 1
+      "prev_rank": 26,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18529,8 +18529,8 @@
       "total_score": 26.0,
       "core4_avg": 32.5,
       "rank": 27,
-      "prev_rank": 25,
-      "rank_diff": -2
+      "prev_rank": 27,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18571,8 +18571,8 @@
       "total_score": 26.0,
       "core4_avg": 32.5,
       "rank": 27,
-      "prev_rank": 28,
-      "rank_diff": 1
+      "prev_rank": 27,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18613,8 +18613,8 @@
       "total_score": 26.0,
       "core4_avg": 32.5,
       "rank": 27,
-      "prev_rank": 28,
-      "rank_diff": 1
+      "prev_rank": 27,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18865,8 +18865,8 @@
       "total_score": 24.0,
       "core4_avg": 21.25,
       "rank": 35,
-      "prev_rank": 40,
-      "rank_diff": 5
+      "prev_rank": 35,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18907,8 +18907,8 @@
       "total_score": 23.0,
       "core4_avg": 28.75,
       "rank": 36,
-      "prev_rank": 35,
-      "rank_diff": -1
+      "prev_rank": 36,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18949,8 +18949,8 @@
       "total_score": 22.0,
       "core4_avg": 27.5,
       "rank": 37,
-      "prev_rank": 36,
-      "rank_diff": -1
+      "prev_rank": 37,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -18991,8 +18991,8 @@
       "total_score": 21.0,
       "core4_avg": 26.25,
       "rank": 38,
-      "prev_rank": 37,
-      "rank_diff": -1
+      "prev_rank": 38,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -19033,8 +19033,8 @@
       "total_score": 21.0,
       "core4_avg": 26.25,
       "rank": 38,
-      "prev_rank": 37,
-      "rank_diff": -1
+      "prev_rank": 38,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -19075,8 +19075,8 @@
       "total_score": 21.0,
       "core4_avg": 26.25,
       "rank": 38,
-      "prev_rank": 37,
-      "rank_diff": -1
+      "prev_rank": 38,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -20125,8 +20125,8 @@
       "total_score": 7.5,
       "core4_avg": 7.5,
       "rank": 65,
-      "prev_rank": 70,
-      "rank_diff": 5
+      "prev_rank": 65,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -20167,8 +20167,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 66,
-      "prev_rank": 65,
-      "rank_diff": -1
+      "prev_rank": 66,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -20209,8 +20209,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 66,
-      "prev_rank": 65,
-      "rank_diff": -1
+      "prev_rank": 66,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -20251,8 +20251,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 66,
-      "prev_rank": 65,
-      "rank_diff": -1
+      "prev_rank": 66,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -20293,8 +20293,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 66,
-      "prev_rank": 65,
-      "rank_diff": -1
+      "prev_rank": 66,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
@@ -20335,8 +20335,8 @@
       "total_score": 6.0,
       "core4_avg": 7.5,
       "rank": 66,
-      "prev_rank": 65,
-      "rank_diff": -1
+      "prev_rank": 66,
+      "rank_diff": 0
     },
     {
       "category": "여자솔로",
